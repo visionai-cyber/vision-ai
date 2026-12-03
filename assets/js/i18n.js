@@ -7,6 +7,7 @@ window.I18N = {
       agents: "MCP Agents",
       synthetic: "Synthetic Studio",
       dataIntel: "Data & MPZP",
+      cases: "Shipped Work",
       privateAi: "Private AI",
       engagements: "Engagements",
       cta: "Book Discovery"
@@ -189,6 +190,43 @@ window.I18N = {
         { k: "Vision Training Data", pub: "Months of manual human labeling", priv: "Automated synthetic dataset pipelines" }
       ]
     },
+    cases: {
+      eyebrow: "SHIPPED SYSTEMS & DELIVERABLES",
+      title: "Real systems already engineered and running in production",
+      subtitle: "Not mockups or slideware — below are concrete pipelines, analytical engines, and production deliverables we have built, benchmarked, and deployed end-to-end.",
+      openDemo: "Open Real Sample Report ↗",
+      items: [
+        {
+          tag: "SHIPPED 01 · PROPTECH & GIS",
+          title: "Automated MPZP & GUGiK ULDK Parcel Feasibility Engine",
+          desc: "End-to-end Python pipeline connecting directly to Poland's official GUGiK ULDK cadastral API (metric EPSG:2180 polygons), parsing multi-page MPZP PDF resolutions with verbatim legal citations, computing 3-scenario PUM/GLA yield, and exporting print-ready executive HTML/PDF reports.",
+          metrics: ["~3.2s per parcel report", "15,893 m² real EPSG:2180 verified", "0 PLN mandatory API cost"],
+          stack: ["Python", "GUGiK ULDK API", "pypdf", "SVG CAD", "JSON/HTML"],
+          link: "demos/sample-mpzp-report.html"
+        },
+        {
+          tag: "SHIPPED 02 · MARKET INTELLIGENCE",
+          title: "Autonomous Multi-Source Opportunity & Deal Radar",
+          desc: "Production scraping and scoring engine aggregating 6+ global B2B marketplaces, hackathons, and bounty feeds into a deduplicated SQLite database with weighted niche scoring (0–100), automated red-flag filtering, and daily HTML/CSV action dashboards.",
+          metrics: ["6.8s full multi-source scan", "150+ raw feeds → top matches", "SQLite dedup + auto-alerts"],
+          stack: ["Python", "SQLite", "Multi-Source API", "Weighted Scoring", "HTML/CSV"]
+        },
+        {
+          tag: "SHIPPED 03 · PRIVATE SYNTHETIC STUDIO",
+          title: "Local Open-Weights Flux.2 Commercial & Consistency Pipeline",
+          desc: "Quantized 9B diffusion and 8B language encoder pipeline (Flux.2 Klein GGUF + Qwen3 + RealESRGAN 4x) engineered to run strictly on local 12 GB VRAM hardware — producing multi-environment character consistency lookbooks, label-locked product staging, and automated watermarked proof sheets.",
+          metrics: ["4 steps / ~38s per HD frame", "Runs on single 12 GB GPU", "100% local data privacy"],
+          stack: ["ComfyUI API", "Flux.2 GGUF", "RealESRGAN 4x", "OpenCV/Pillow", "Auto-Watermark"]
+        },
+        {
+          tag: "SHIPPED 04 · PRECISION GEOMETRY & CAD",
+          title: "Programmatic Vector Reconstruction & Print-Ready Asset Pipeline",
+          desc: "Parametric geometric reconstruction turning rough physical signage photos into mathematically aligned multi-angle (45° / 90°) SVG vector systems, monochrome laser/stamp editions, full-color transparent PNG suites, and automated client presentation boards.",
+          metrics: ["14 clean SVG/PNG deliverables", "Exact parametric symmetry", "Print, laser & web ready"],
+          stack: ["Parametric SVG", "CAD Geometry", "Python PIL", "Batch Export"]
+        }
+      ]
+    },
     engagements: {
       eyebrow: "ENGAGEMENT MODELS",
       title: "Built for ambitious teams — not commodity hourly work",
@@ -281,6 +319,7 @@ window.I18N = {
       agents: "Agenci MCP",
       synthetic: "Synthetic Studio",
       dataIntel: "Dane i MPZP",
+      cases: "Realizacje",
       privateAi: "Prywatne AI",
       engagements: "Współpraca",
       cta: "Umów Discovery"
@@ -461,6 +500,43 @@ window.I18N = {
         { k: "Własność modeli", pub: "Wynajem zamkniętych endpointów", priv: "Własne dostrojone wagi (Qwen / Flux / Wan)" },
         { k: "Koszt przy dużej skali", pub: "Rosnące rachunki za każdy token", priv: "Stały koszt GPU (oszczędność do 80%)" },
         { k: "Dane treningowe CV", pub: "Miesiące ręcznego etykietowania", priv: "Automatyczne generowanie zbiorów COCO" }
+      ]
+    },
+    cases: {
+      eyebrow: "WDROŻONE SYSTEMY I REALIZACJE",
+      title: "Konkretne systemy, które już zbudowaliśmy i uruchomiliśmy",
+      subtitle: "Nie slajdy i obietnice — poniżej prezentujemy realne pipeline'y, silniki analityczne i paczki produkcyjne zaprojektowane, przetestowane i działające end-to-end.",
+      openDemo: "Otwórz prawdziwy raport próbny ↗",
+      items: [
+        {
+          tag: "REALIZACJA 01 · PROPTECH I GIS",
+          title: "Automatyczny silnik analizy działek MPZP + GUGiK ULDK",
+          desc: "Kompletny pipeline Python podpięty pod oficjalne API GUGiK ULDK (prawdziwe granice działek w układzie EPSG:2180), parsujący wielostronicowe uchwały MPZP (PDF) z cytatami paragrafów, liczący 3 scenariusze chłonności PUM/GLA i generujący gotowy raport wykonawczy HTML/PDF.",
+          metrics: ["~3,2 s na pełny raport działki", "15 893 m² zweryfikowane z GUGiK", "0 zł obowiązkowych opłat API"],
+          stack: ["Python", "GUGiK ULDK API", "pypdf", "SVG CAD", "JSON/HTML"],
+          link: "demos/sample-mpzp-report.html"
+        },
+        {
+          tag: "REALIZACJA 02 · WYWIAD RYNKOWY",
+          title: "Autonomiczny Radar Okazji i Zleceń B2B (Multi-Source)",
+          desc: "Produkcyjny silnik agregujący i punktujący 6+ źródeł projektów B2B, grantów i bounty z automatyczną deduplikacją w bazie SQLite, ważonym scoringiem (0–100), filtrem red-flagów oraz generowaniem codziennych raportów HTML/CSV jednym kliknięciem.",
+          metrics: ["6,8 s pełny skan wieloźródłowy", "150+ ofert → tylko top okazje", "SQLite dedup + auto-raporty"],
+          stack: ["Python", "SQLite", "Multi-Source API", "Scoring 0-100", "HTML/CSV"]
+        },
+        {
+          tag: "REALIZACJA 03 · PRYWATNE STUDIO AI",
+          title: "Lokalny pipeline komercyjny Flux.2 9B & Spójność Wizualna",
+          desc: "Zoptymalizowany stos open-weights (Flux.2 Klein GGUF + Qwen3 + RealESRGAN 4x) działający w 100% lokalnie na pojedynczej karcie 12 GB VRAM — generuje spójne sesje wizerunkowe, reklamy produktowe z blokadą etykiety i automatyczne arkusze podglądowe ze znakiem wodnym.",
+          metrics: ["4 kroki / ~38 s za kadr HD", "Działa lokalnie na 12 GB VRAM", "100% prywatności bez chmury"],
+          stack: ["ComfyUI API", "Flux.2 GGUF", "RealESRGAN 4x", "Python/Pillow", "Auto-Watermark"]
+        },
+        {
+          tag: "REALIZACJA 04 · GEOMETRIA CAD I WEKTORY",
+          title: "Parametryczna rekonstrukcja wektorowa i pakiety pod druk",
+          desc: "Matematyczna rekonstrukcja nieostrych zdjęć szyldów i znaków do precyzyjnych wariantów geometrycznych (45° / 90°) w krzywych SVG — wraz z wersjami monochromatycznymi pod laser/haft, przezroczystymi PNG 300 DPI i automatycznymi planszami akceptacyjnymi.",
+          metrics: ["14 plików produkcyjnych SVG/PNG", "Dokładna symetria parametryczna", "Gotowe pod druk, laser i web"],
+          stack: ["Parametric SVG", "Geometria CAD", "Python PIL", "Batch Export"]
+        }
       ]
     },
     engagements: {

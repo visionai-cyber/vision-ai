@@ -107,6 +107,30 @@
       .join("");
   }
 
+  function renderCases(t) {
+    const grid = document.getElementById("cases-grid");
+    if (!grid || !t.cases?.items) return;
+    grid.innerHTML = t.cases.items
+      .map(
+        (c) => `
+        <article class="case-card">
+          <div class="pillar-tag">${c.tag}</div>
+          <h3>${c.title}</h3>
+          <p>${c.desc}</p>
+          <div class="case-metrics">
+            ${c.metrics.map((m) => `<span class="metric-pill">${m}</span>`).join("")}
+          </div>
+          <div class="case-footer">
+            <div class="demo-meta" style="margin-top:0">
+              ${c.stack.map((s) => `<span class="chip">${s}</span>`).join("")}
+            </div>
+            ${c.link ? `<a href="${c.link}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${t.cases.openDemo}</a>` : ""}
+          </div>
+        </article>`
+      )
+      .join("");
+  }
+
   function renderEngagements(t) {
     const trackIds = ["sprint", "deploy", "partner"];
     const grid = document.getElementById("engagements-grid");
@@ -242,6 +266,7 @@
     renderDag(t);
     renderAnalyticsDomains(t);
     renderSovereignTable(t);
+    renderCases(t);
     renderEngagements(t);
     renderDiscovery(t);
     if (typeof window.rerenderGeoIntel === "function") window.rerenderGeoIntel();
