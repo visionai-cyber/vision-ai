@@ -6,7 +6,7 @@ window.STUDIO_CONFIG = {
   brandName: "Vision::AI",
   brandSuffix: "FRONTIER LAB",
   domain: "visionai-cyber.github.io/vision-ai",
-  email: "hello@vision-ai.studio", // <-- podmień na swój adres e-mail
+  email: "vision.ai.architecture@gmail.com",
   availability: true,
   location: {
     en: "EU / Poland (CET) · Global Remote R&D",

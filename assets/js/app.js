@@ -214,7 +214,7 @@
 
     const emailBtn = document.getElementById("email-brief-btn");
     const subject = encodeURIComponent(`Vision::AI Discovery — ${trackLbl}`);
-    emailBtn.href = `mailto:${cfg.email || "hello@vision-ai.studio"}?subject=${subject}&body=${encodeURIComponent(text)}`;
+    emailBtn.href = `mailto:${cfg.email || "vision.ai.architecture@gmail.com"}?subject=${subject}&body=${encodeURIComponent(text)}`;
   }
 
   function applyLanguage(lang) {
