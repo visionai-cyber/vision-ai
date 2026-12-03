@@ -191,39 +191,54 @@ window.I18N = {
       ]
     },
     cases: {
-      eyebrow: "SHIPPED SYSTEMS & DELIVERABLES",
-      title: "Real systems already engineered and running in production",
-      subtitle: "Not mockups or slideware — below are concrete pipelines, analytical engines, and production deliverables we have built, benchmarked, and deployed end-to-end.",
-      openDemo: "Open Real Sample Report ↗",
+      eyebrow: "SHIPPED SYSTEMS & REAL PDF DELIVERABLES",
+      title: "Real investments analyzed, engineered & delivered",
+      subtitle: "Not mockups or slideware — open our actual PDF investment audits, MPZP feasibility studies, site layout simulations, and production AI engines below.",
+      openDemo: "Open Sample Report ↗",
       items: [
         {
-          tag: "SHIPPED 01 · PROPTECH & GIS",
+          tag: "REAL CASE 01 · MYŚLENICE · GÓRNA (62 ARES · MN1)",
+          title: "Osiedle Górna — From -1.77M PLN Loss to +4.57M PLN EBIT",
+          desc: "Full MPZP Zarabie-II (MN1) optimization, P&L / Cash Flow modeling, site layout simulation (10 buildings, 20 family units, 2,100 m² PUM, 0 underground garages, 49.5% PBC), and investor teaser pack — delivered in 7 business days.",
+          metrics: ["-1.77M → +4.57M PLN EBIT", "2,100 m² PUM · 20 units", "100% MPZP Zarabie-II compliant"],
+          stack: ["MPZP MN1", "P&L / Cash Flow", "Site Layout Sim", "Investor Teaser"],
+          featured: true,
+          pdfs: [
+            { label: "Case Study 62 Ary (PDF) ↗", url: "reports/VisionAI_Case_Study_62_Ary.pdf", primary: true },
+            { label: "Teaser Inwestycyjny Z2-20-N (PDF) ↗", url: "reports/Teaser_Inwestycyjny_Osiedle_Gorna_Z2_20_N.pdf" },
+            { label: "Symulacja Układu Zabudowy (PDF) ↗", url: "reports/Symulacja_Ukladow_Zabudowy_Z2_20_N_Gorna.pdf" },
+            { label: "Optymalne Parametry MN1 (PDF) ↗", url: "reports/Optymalne_Parametry_Inwestycyjne_ZarabieII_MN1_Gorna.pdf" }
+          ]
+        },
+        {
+          tag: "REAL CASE 02 · KRAKÓW · GÓRKA NARODOWA (dz. 126/11 · MW.4)",
+          title: "Osiedle Gotyk — MPZP Audit & 5,505 m² PU Investment Teasers",
+          desc: "Comprehensive prospectus audit and multi-scenario investment analysis for parcel 126/11 (3,932 m² EGiB, TERYT 126102_9.0028.126/11) under MPZP XLVII/1290/20 (MW.4 zone): 76 family apartments + 468 m² retail across two land valuation models (10.5M vs 14.0M PLN).",
+          metrics: ["5,505 m² PU · 76 units + retail", "3,932 m² EGiB · MPZP MW.4", "2 Land Valuation Scenarios"],
+          stack: ["MPZP XLVII/1290/20", "Due Diligence", "G1-OPT & G1-B", "Feasibility PDF"],
+          featured: true,
+          pdfs: [
+            { label: "Audyt MPZP dz. 126/11 (PDF) ↗", url: "reports/VisionAI_Audyt_Gorka_Narodowa_dz126_11.pdf", primary: true },
+            { label: "Teaser G1-OPT · 10,5M zł (PDF) ↗", url: "reports/VisionAI_Teaser_Inwestycyjny_Gotyk_G1_OPT_Grunt_10_5M.pdf" },
+            { label: "Teaser G1-B · 14,0M zł (PDF) ↗", url: "reports/VisionAI_Teaser_Inwestycyjny_Gotyk_G1_B_Grunt_14_0M.pdf" }
+          ]
+        },
+        {
+          tag: "SHIPPED 03 · PROPTECH ENGINE & LIVE HTML REPORT",
           title: "Automated MPZP & GUGiK ULDK Parcel Feasibility Engine",
-          desc: "End-to-end Python pipeline connecting directly to Poland's official GUGiK ULDK cadastral API (metric EPSG:2180 polygons), parsing multi-page MPZP PDF resolutions with verbatim legal citations, computing 3-scenario PUM/GLA yield, and exporting print-ready executive HTML/PDF reports.",
+          desc: "End-to-end Python pipeline connecting directly to Poland's official GUGiK ULDK cadastral API (metric EPSG:2180 polygons), parsing multi-page MPZP PDF resolutions with verbatim legal citations, computing 3-scenario PUM/GLA yield, and exporting print-ready HTML/PDF reports.",
           metrics: ["~3.2s per parcel report", "15,893 m² real EPSG:2180 verified", "0 PLN mandatory API cost"],
           stack: ["Python", "GUGiK ULDK API", "pypdf", "SVG CAD", "JSON/HTML"],
-          link: "demos/sample-mpzp-report.html"
+          pdfs: [
+            { label: "Live GUGiK Sample Report (HTML) ↗", url: "demos/sample-mpzp-report.html", primary: true }
+          ]
         },
         {
-          tag: "SHIPPED 02 · MARKET INTELLIGENCE",
-          title: "Autonomous Multi-Source Opportunity & Deal Radar",
-          desc: "Production scraping and scoring engine aggregating 6+ global B2B marketplaces, hackathons, and bounty feeds into a deduplicated SQLite database with weighted niche scoring (0–100), automated red-flag filtering, and daily HTML/CSV action dashboards.",
-          metrics: ["6.8s full multi-source scan", "150+ raw feeds → top matches", "SQLite dedup + auto-alerts"],
-          stack: ["Python", "SQLite", "Multi-Source API", "Weighted Scoring", "HTML/CSV"]
-        },
-        {
-          tag: "SHIPPED 03 · PRIVATE SYNTHETIC STUDIO",
-          title: "Local Open-Weights Flux.2 Commercial & Consistency Pipeline",
-          desc: "Quantized 9B diffusion and 8B language encoder pipeline (Flux.2 Klein GGUF + Qwen3 + RealESRGAN 4x) engineered to run strictly on local 12 GB VRAM hardware — producing multi-environment character consistency lookbooks, label-locked product staging, and automated watermarked proof sheets.",
-          metrics: ["4 steps / ~38s per HD frame", "Runs on single 12 GB GPU", "100% local data privacy"],
-          stack: ["ComfyUI API", "Flux.2 GGUF", "RealESRGAN 4x", "OpenCV/Pillow", "Auto-Watermark"]
-        },
-        {
-          tag: "SHIPPED 04 · PRECISION GEOMETRY & CAD",
-          title: "Programmatic Vector Reconstruction & Print-Ready Asset Pipeline",
-          desc: "Parametric geometric reconstruction turning rough physical signage photos into mathematically aligned multi-angle (45° / 90°) SVG vector systems, monochrome laser/stamp editions, full-color transparent PNG suites, and automated client presentation boards.",
-          metrics: ["14 clean SVG/PNG deliverables", "Exact parametric symmetry", "Print, laser & web ready"],
-          stack: ["Parametric SVG", "CAD Geometry", "Python PIL", "Batch Export"]
+          tag: "SHIPPED 04 · MARKET INTELLIGENCE & PRIVATE AI",
+          title: "Autonomous Deal Radar + Local Flux.2 9B Visual Pipeline",
+          desc: "Production multi-source opportunity scraper (6+ feeds, SQLite deduplication, 0–100 weighted scoring in 6.8s) paired with a 100% local open-weights Flux.2 Klein 9B GGUF + RealESRGAN 4x pipeline running on single 12 GB VRAM hardware.",
+          metrics: ["6.8s multi-source market scan", "4 steps / ~38s per HD frame", "100% local data privacy"],
+          stack: ["Python", "SQLite", "ComfyUI API", "Flux.2 GGUF", "RealESRGAN 4x"]
         }
       ]
     },
@@ -503,39 +518,54 @@ window.I18N = {
       ]
     },
     cases: {
-      eyebrow: "WDROŻONE SYSTEMY I REALIZACJE",
-      title: "Konkretne systemy, które już zbudowaliśmy i uruchomiliśmy",
-      subtitle: "Nie slajdy i obietnice — poniżej prezentujemy realne pipeline'y, silniki analityczne i paczki produkcyjne zaprojektowane, przetestowane i działające end-to-end.",
-      openDemo: "Otwórz prawdziwy raport próbny ↗",
+      eyebrow: "WDROŻONE SYSTEMY I PRAWDZIWE RAPORTY PDF",
+      title: "Realne analizy inwestycyjne, audyty MPZP i działające systemy",
+      subtitle: "Nie makiety i obietnice — poniżej możesz otworzyć nasze prawdziwe raporty PDF z Myślenic (Osiedle Górna) i Krakowa (Górka Narodowa — Gotyk) oraz silniki AI działające produkcyjnie.",
+      openDemo: "Otwórz raport próbny ↗",
       items: [
         {
-          tag: "REALIZACJA 01 · PROPTECH I GIS",
+          tag: "REALIZACJA 01 · MYŚLENICE · GÓRNA (62 ARY · MN1)",
+          title: "Osiedle Górna — z -1,77 mln zł straty do +4,57 mln zł EBIT",
+          desc: "Kompleksowa optymalizacja pod MPZP Zarabie-II (MN1), model P&L / Cash Flow, symulacja układów zabudowy „Kaskadowe Aleje” (10 budynków, 20 lokali, 2 100 m² PUM, zero garaży podziemnych, 49,5% PBC) oraz pełny teaser inwestycyjny — zrealizowane w 7 dni roboczych.",
+          metrics: ["-1,77 → +4,57 mln zł EBIT", "2 100 m² PUM · 20 lokali", "100% zgodności z MPZP MN1"],
+          stack: ["MPZP Zarabie-II", "Model P&L / CF", "Symulacja Zabudowy", "Teaser PDF"],
+          featured: true,
+          pdfs: [
+            { label: "Case Study 62 Ary (PDF) ↗", url: "reports/VisionAI_Case_Study_62_Ary.pdf", primary: true },
+            { label: "Teaser Inwestycyjny Z2-20-N (PDF) ↗", url: "reports/Teaser_Inwestycyjny_Osiedle_Gorna_Z2_20_N.pdf" },
+            { label: "Symulacja Układu Zabudowy (PDF) ↗", url: "reports/Symulacja_Ukladow_Zabudowy_Z2_20_N_Gorna.pdf" },
+            { label: "Optymalne Parametry MN1 (PDF) ↗", url: "reports/Optymalne_Parametry_Inwestycyjne_ZarabieII_MN1_Gorna.pdf" }
+          ]
+        },
+        {
+          tag: "REALIZACJA 02 · KRAKÓW · GÓRKA NARODOWA (dz. 126/11 · MW.4)",
+          title: "Osiedle Gotyk — Audyt MPZP i Teaser Inwestycyjny 5 505 m² PU",
+          desc: "Pełny audyt prospektu i dwuwariantowa analiza inwestycyjna działki 126/11 (3 932 m² EGiB, TERYT 126102_9.0028.126/11) wg uchwały MPZP XLVII/1290/20 (strefa MW.4): 76 lokali rodzinnych + 468 m² usług w parterze w dwóch scenariuszach ceny gruntu (10,5 mln vs 14,0 mln zł).",
+          metrics: ["5 505 m² PU · 76 lokali + usługi", "3 932 m² EGiB · MPZP MW.4", "2 warianty wyceny gruntu"],
+          stack: ["MPZP XLVII/1290/20", "Audyt Prospektu", "Warianty G1-OPT / G1-B", "Teaser PDF"],
+          featured: true,
+          pdfs: [
+            { label: "Audyt MPZP dz. 126/11 (PDF) ↗", url: "reports/VisionAI_Audyt_Gorka_Narodowa_dz126_11.pdf", primary: true },
+            { label: "Teaser G1-OPT · 10,5M zł (PDF) ↗", url: "reports/VisionAI_Teaser_Inwestycyjny_Gotyk_G1_OPT_Grunt_10_5M.pdf" },
+            { label: "Teaser G1-B · 14,0M zł (PDF) ↗", url: "reports/VisionAI_Teaser_Inwestycyjny_Gotyk_G1_B_Grunt_14_0M.pdf" }
+          ]
+        },
+        {
+          tag: "REALIZACJA 03 · SILNIK PROPTECH I RAPORT LIVE",
           title: "Automatyczny silnik analizy działek MPZP + GUGiK ULDK",
-          desc: "Kompletny pipeline Python podpięty pod oficjalne API GUGiK ULDK (prawdziwe granice działek w układzie EPSG:2180), parsujący wielostronicowe uchwały MPZP (PDF) z cytatami paragrafów, liczący 3 scenariusze chłonności PUM/GLA i generujący gotowy raport wykonawczy HTML/PDF.",
+          desc: "Kompletny pipeline Python podpięty pod oficjalne API GUGiK ULDK (prawdziwe granice działek EPSG:2180), parsujący uchwały MPZP (PDF) z cytatami paragrafów, liczący 3 scenariusze chłonności PUM/GLA i generujący raport HTML/PDF w ~3 sekundy.",
           metrics: ["~3,2 s na pełny raport działki", "15 893 m² zweryfikowane z GUGiK", "0 zł obowiązkowych opłat API"],
           stack: ["Python", "GUGiK ULDK API", "pypdf", "SVG CAD", "JSON/HTML"],
-          link: "demos/sample-mpzp-report.html"
+          pdfs: [
+            { label: "Przykładowy Raport GUGiK (HTML) ↗", url: "demos/sample-mpzp-report.html", primary: true }
+          ]
         },
         {
-          tag: "REALIZACJA 02 · WYWIAD RYNKOWY",
-          title: "Autonomiczny Radar Okazji i Zleceń B2B (Multi-Source)",
-          desc: "Produkcyjny silnik agregujący i punktujący 6+ źródeł projektów B2B, grantów i bounty z automatyczną deduplikacją w bazie SQLite, ważonym scoringiem (0–100), filtrem red-flagów oraz generowaniem codziennych raportów HTML/CSV jednym kliknięciem.",
-          metrics: ["6,8 s pełny skan wieloźródłowy", "150+ ofert → tylko top okazje", "SQLite dedup + auto-raporty"],
-          stack: ["Python", "SQLite", "Multi-Source API", "Scoring 0-100", "HTML/CSV"]
-        },
-        {
-          tag: "REALIZACJA 03 · PRYWATNE STUDIO AI",
-          title: "Lokalny pipeline komercyjny Flux.2 9B & Spójność Wizualna",
-          desc: "Zoptymalizowany stos open-weights (Flux.2 Klein GGUF + Qwen3 + RealESRGAN 4x) działający w 100% lokalnie na pojedynczej karcie 12 GB VRAM — generuje spójne sesje wizerunkowe, reklamy produktowe z blokadą etykiety i automatyczne arkusze podglądowe ze znakiem wodnym.",
-          metrics: ["4 kroki / ~38 s za kadr HD", "Działa lokalnie na 12 GB VRAM", "100% prywatności bez chmury"],
-          stack: ["ComfyUI API", "Flux.2 GGUF", "RealESRGAN 4x", "Python/Pillow", "Auto-Watermark"]
-        },
-        {
-          tag: "REALIZACJA 04 · GEOMETRIA CAD I WEKTORY",
-          title: "Parametryczna rekonstrukcja wektorowa i pakiety pod druk",
-          desc: "Matematyczna rekonstrukcja nieostrych zdjęć szyldów i znaków do precyzyjnych wariantów geometrycznych (45° / 90°) w krzywych SVG — wraz z wersjami monochromatycznymi pod laser/haft, przezroczystymi PNG 300 DPI i automatycznymi planszami akceptacyjnymi.",
-          metrics: ["14 plików produkcyjnych SVG/PNG", "Dokładna symetria parametryczna", "Gotowe pod druk, laser i web"],
-          stack: ["Parametric SVG", "Geometria CAD", "Python PIL", "Batch Export"]
+          tag: "REALIZACJA 04 · RADAR B2B I PRYWATNE STUDIO AI",
+          title: "Autonomiczny Radar Okazji + Lokalny Pipeline Flux.2 9B",
+          desc: "Produkcyjny silnik agregujący 6+ globalnych źródeł projektów (SQLite dedup + scoring 0–100 w 6,8 s) oraz lokalny stos open-weights Flux.2 Klein 9B GGUF + RealESRGAN 4x działający na pojedynczej karcie 12 GB VRAM bez kosztów chmury.",
+          metrics: ["6,8 s pełny skan wieloźródłowy", "4 kroki / ~38 s za kadr HD", "100% prywatności lokalnej"],
+          stack: ["Python", "SQLite", "ComfyUI API", "Flux.2 GGUF", "RealESRGAN 4x"]
         }
       ]
     },

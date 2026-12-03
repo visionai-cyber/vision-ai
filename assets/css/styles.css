@@ -1118,6 +1118,18 @@ section {
   transform: translateY(-2px);
 }
 
+.case-card.case-featured {
+  border-color: rgba(229, 184, 105, 0.38);
+  background: linear-gradient(155deg, rgba(229, 184, 105, 0.08) 0%, rgba(15, 20, 31, 0.9) 48%, rgba(56, 189, 248, 0.06) 100%);
+}
+
+.case-pdfs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
 .case-card h3 {
   margin: 0;
   font-size: 1.22rem;

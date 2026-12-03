@@ -113,18 +113,29 @@
     grid.innerHTML = t.cases.items
       .map(
         (c) => `
-        <article class="case-card">
+        <article class="case-card ${c.featured ? "case-featured" : ""}">
           <div class="pillar-tag">${c.tag}</div>
           <h3>${c.title}</h3>
           <p>${c.desc}</p>
           <div class="case-metrics">
             ${c.metrics.map((m) => `<span class="metric-pill">${m}</span>`).join("")}
           </div>
+          ${
+            c.pdfs && c.pdfs.length
+              ? `<div class="case-pdfs">
+                  ${c.pdfs
+                    .map(
+                      (p) =>
+                        `<a href="${p.url}" target="_blank" rel="noopener" class="btn ${p.primary ? "btn-primary" : "btn-secondary"} btn-sm">${p.label}</a>`
+                    )
+                    .join("")}
+                </div>`
+              : ""
+          }
           <div class="case-footer">
             <div class="demo-meta" style="margin-top:0">
               ${c.stack.map((s) => `<span class="chip">${s}</span>`).join("")}
             </div>
-            ${c.link ? `<a href="${c.link}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${t.cases.openDemo}</a>` : ""}
           </div>
         </article>`
       )
