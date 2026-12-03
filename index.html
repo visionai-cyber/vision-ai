@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision::AI — Frontier Agentic Systems, Synthetic Studios &amp; Spatial AI Lab</title>
+  <meta name="description" content="Vision::AI engineers next-wave AI systems: autonomous MCP agent swarms, headless ComfyUI synthetic studios, browser-native 3D Gaussian Splatting twins & sovereign open-weights AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Vision::AI Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#E5B869" stroke-width="2" />
+            <polygon points="12,6 17,9 12,12 7,9" fill="#38BDF8" />
+            <path d="M12 12V20" stroke="#E5B869" stroke-width="1.8" />
+          </svg>
+        </span>
+        <span id="brand-name">Vision::AI</span>
+        <span class="brand-suffix" id="brand-suffix">FRONTIER LAB</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#pillars" data-i18n="nav.pillars">Frontier Stack</a>
+        <a href="#spatial" data-i18n="nav.spatial">3D Spatial Lab</a>
+        <a href="#agents" data-i18n="nav.agents">MCP Agents</a>
+        <a href="#synthetic" data-i18n="nav.synthetic">Synthetic Studio</a>
+        <a href="#data-intel" data-i18n="nav.dataIntel">Data &amp; MPZP</a>
+        <a href="#private-ai" data-i18n="nav.privateAi">Private AI</a>
+        <a href="#engagements" data-i18n="nav.engagements">Engagements</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="pl">PL</button>
+        </div>
+        <a href="#discovery" class="btn btn-primary btn-sm" data-i18n="nav.cta">Book Discovery</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill" id="availability-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">NEXT-WAVE AI ENGINEERING · Q1–Q4 DEPLOYMENT SLOTS OPEN</span>
+          </div>
+
+          <h1>
+            <span data-i18n="hero.title1">We engineer the AI systems</span><br />
+            <span class="gradient-text" data-i18n="hero.title2">your market will adopt next year.</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle"></p>
+
+          <div class="hero-actions">
+            <a href="#spatial" class="btn btn-primary" data-i18n="hero.ctaPrimary">Launch Interactive Lab</a>
+            <a href="#discovery" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Scope an R&amp;D Sprint</a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <div class="stat-val" data-i18n="hero.stat1Val">MCP + Guardrails</div>
+              <div class="stat-lbl" data-i18n="hero.stat1Lbl"></div>
+            </div>
+            <div>
+              <div class="stat-val" data-i18n="hero.stat2Val">3DGS · ComfyUI API</div>
+              <div class="stat-lbl" data-i18n="hero.stat2Lbl"></div>
+            </div>
+            <div>
+              <div class="stat-val" data-i18n="hero.stat3Val">100% IP Ownership</div>
+              <div class="stat-lbl" data-i18n="hero.stat3Lbl"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <img src="assets/images/hero-showcase.jpg" alt="Vision::AI optical obsidian prism showcase" />
+            <div class="hero-floating-bar">
+              <span class="chip chip-cyan">MCP · Multi-Agent</span>
+              <span class="chip chip-gold">GIS · MPZP Analytics</span>
+              <span class="chip">3D Gaussian Splatting</span>
+              <span class="chip">Headless ComfyUI</span>
+              <span class="chip">Sovereign Open-Weights</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Frontier Pillars -->
+    <section id="pillars">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow" data-i18n="pillars.eyebrow">FOUR NEXT-WAVE VERTICALS</div>
+          <h2 data-i18n="pillars.title">Beyond prompts. Production frontier infrastructure.</h2>
+          <p data-i18n="pillars.subtitle"></p>
+        </div>
+
+        <div class="pillars-grid" id="pillars-grid"></div>
+      </div>
+    </section>
+
+    <!-- LIVE DEMO 01: Interactive 3D Spatial / Gaussian Splatting Twin -->
+    <section id="spatial">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow" data-i18n="spatial.eyebrow">LIVE DEMO 01 · SPATIAL AI &amp; 3D GAUSSIAN SPLATTING</div>
+          <h2 data-i18n="spatial.title">Interactive 3D Digital Twin — running live in your browser</h2>
+          <p data-i18n="spatial.subtitle"></p>
+        </div>
+
+        <div class="spatial-shell">
+          <div class="spatial-viewport-card">
+            <div class="spatial-toolbar">
+              <div class="control-group" role="group" aria-label="Render pass mode">
+                <button type="button" class="pill-btn active" data-spatial-mode="splat" data-i18n="spatial.modeSplat">Gaussian Splats (3DGS)</button>
+                <button type="button" class="pill-btn" data-spatial-mode="mesh" data-i18n="spatial.modeMesh">Spatial Mesh</button>
+                <button type="button" class="pill-btn" data-spatial-mode="depth" data-i18n="spatial.modeDepth">Depth / Normal Pass</button>
+              </div>
+              <div class="control-group">
+                <button type="button" class="pill-btn active" id="spatial-telemetry-btn" data-i18n="spatial.toggleTelemetry">IoT Telemetry</button>
+                <button type="button" class="pill-btn active" id="spatial-orbit-btn" data-i18n="spatial.toggleOrbit">Auto-Orbit</button>
+              </div>
+            </div>
+            <div class="spatial-canvas-wrap">
+              <canvas id="spatial-canvas" aria-label="Interactive 3D Gaussian Splatting Digital Twin"></canvas>
+              <div class="spatial-drag-tip" data-i18n="spatial.dragTip">Drag to orbit 360°</div>
+            </div>
+          </div>
+
+          <aside class="spatial-aside">
+            <div class="eyebrow" style="color:var(--cyan)">SPATIAL PIPELINE</div>
+            <h3 data-i18n="spatial.specsTitle">Spatial Pipeline Architecture</h3>
+            <p data-i18n="spatial.specsDesc"></p>
+            <ul class="bullet-list" id="spatial-specs-list"></ul>
+            <div class="demo-meta" style="margin-top:auto;padding-top:16px">
+              <span class="chip chip-gold">3DGS / Nerfstudio</span>
+              <span class="chip chip-cyan">WebGL · WebXR</span>
+              <span class="chip">CAD → Spatial</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE DEMO 02: Autonomous Multi-Agent & MCP Execution Simulator -->
+    <section id="agents">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow" data-i18n="agents.eyebrow">LIVE DEMO 02 · AUTONOMOUS MULTI-AGENT &amp; MCP HARNESS</div>
+          <h2 data-i18n="agents.title">Watch an autonomous MCP agent swarm execute with guardrails</h2>
+          <p data-i18n="agents.subtitle"></p>
+        </div>
+
+        <div class="mcp-shell">
+          <div class="mcp-controls">
+            <div class="control-group" style="align-items:center">
+              <span class="mcp-sc-label" data-i18n="agents.scenarioLabel">Production Scenario:</span>
+              <button type="button" class="pill-btn active" data-mcp-sc="erp" data-i18n="agents.scErp">ERP Invoice &amp; Compliance</button>
+              <button type="button" class="pill-btn" data-mcp-sc="mpzp" data-i18n="agents.scMpzp">Real Estate MPZP / Zoning</button>
+              <button type="button" class="pill-btn" data-mcp-sc="intel" data-i18n="agents.scIntel">Autonomous Deal Intelligence</button>
+              <button type="button" class="pill-btn" data-mcp-sc="qa" data-i18n="agents.scQa">Synthetic Media QA Gate</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="mcp-run-btn" data-i18n="agents.runBtn">▶ Run Swarm Trace</button>
+          </div>
+
+          <div class="mcp-kpi-bar">
+            <div class="mcp-kpi">
+              <span class="kpi-lbl" data-i18n="agents.metrics.status">HARNESS STATUS</span>
+              <strong id="mcp-m-status">VERIFIED</strong>
+            </div>
+            <div class="mcp-kpi">
+              <span class="kpi-lbl" data-i18n="agents.metrics.tools">MCP TOOLS INVOKED</span>
+              <strong id="mcp-m-tools">4 / 4</strong>
+            </div>
+            <div class="mcp-kpi">
+              <span class="kpi-lbl" data-i18n="agents.metrics.guardrails">GUARDRAIL CHECKS</span>
+              <strong id="mcp-m-guards" style="color:var(--cyan)">100% PASS</strong>
+            </div>
+            <div class="mcp-kpi">
+              <span class="kpi-lbl" data-i18n="agents.metrics.latency">TOTAL LATENCY</span>
+              <strong id="mcp-m-lat">777 ms</strong>
+            </div>
+          </div>
+
+          <div class="mcp-console">
+            <div class="mcp-console-head">
+              <span class="status-dot" style="animation:none"></span>
+              <span data-i18n="agents.consoleTitle">MCP Execution Telemetry &amp; Guardrail Log</span>
+            </div>
+            <div class="mcp-log" id="mcp-log"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE DEMO 03: Headless Synthetic Studio & Digital Twins -->
+    <section id="synthetic">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow" data-i18n="synthetic.eyebrow">LIVE DEMO 03 · HEADLESS SYNTHETIC STUDIO &amp; DIGITAL TWINS</div>
+          <h2 data-i18n="synthetic.title">Zero-shoot commercial engines &amp; identity-locked twins</h2>
+          <p data-i18n="synthetic.subtitle"></p>
+        </div>
+
+        <div class="showcase-grid">
+          <!-- Card 1: Programmatic SKU-to-Campaign Before/After -->
+          <article class="demo-card">
+            <div class="ba-slider" data-slider>
+              <img class="ba-img" src="assets/images/product-before.jpg" alt="Raw SKU reference photo input" />
+              <div class="ba-after-wrap">
+                <img class="ba-img" src="assets/images/product-after.jpg" alt="Headless ComfyUI synthetic studio output" />
+              </div>
+              <div class="ba-divider"></div>
+              <div class="ba-handle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M8 7l-5 5 5 5M16 7l5 5-5 5" />
+                </svg>
+              </div>
+              <span class="ba-label left" data-i18n="synthetic.after">SYNTHETIC ENGINE OUTPUT</span>
+              <span class="ba-label right" data-i18n="synthetic.before">RAW SKU INPUT</span>
+              <span class="ba-hint" data-i18n="synthetic.dragHint">Drag slider</span>
+              <input type="range" class="ba-range" min="2" max="98" value="52" aria-label="Compare raw SKU input vs synthetic studio engine output" />
+            </div>
+            <div class="demo-body">
+              <span class="chip chip-gold" style="align-self:flex-start" data-i18n="synthetic.card1Badge">PROGRAMMATIC SKU-TO-CAMPAIGN</span>
+              <h3 data-i18n="synthetic.card1Title"></h3>
+              <p data-i18n="synthetic.card1Desc"></p>
+              <div class="demo-meta">
+                <span class="chip" data-i18n="synthetic.card1Meta1"></span>
+                <span class="chip chip-cyan" data-i18n="synthetic.card1Meta2"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Identity-Locked Brand Digital Twin -->
+          <article class="demo-card">
+            <img class="lookbook-media" src="assets/images/character-consistency.jpg" alt="Identity-locked synthetic brand ambassador across three global environments" />
+            <div class="demo-body">
+              <span class="chip chip-gold" style="align-self:flex-start" data-i18n="synthetic.card2Badge">SYNTHETIC DIGITAL TWIN</span>
+              <h3 data-i18n="synthetic.card2Title"></h3>
+              <p data-i18n="synthetic.card2Desc"></p>
+              <div class="demo-meta">
+                <span class="chip" data-i18n="synthetic.card2Meta1"></span>
+                <span class="chip chip-cyan" data-i18n="synthetic.card2Meta2"></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Headless ComfyUI DAG strip -->
+        <div class="dag-panel">
+          <div class="eyebrow" style="color:var(--cyan);margin-bottom:14px" data-i18n="synthetic.dagTitle">Headless ComfyUI Production DAG</div>
+          <div class="pipeline-flow" id="dag-flow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE DEMO 04: Deep Data, GIS & Zoning (MPZP) Intelligence -->
+    <section id="data-intel">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow" data-i18n="dataIntel.eyebrow">LIVE DEMO 04 · DEEP DATA, GIS &amp; ZONING (MPZP) INTELLIGENCE</div>
+          <h2 data-i18n="dataIntel.title">Automated Geospatial, Regulatory &amp; Investment Data Analytics</h2>
+          <p data-i18n="dataIntel.subtitle"></p>
+        </div>
+
+        <div class="geointel-shell">
+          <!-- Interactive GIS / MPZP Parcel Map Viewport -->
+          <div class="spatial-viewport-card">
+            <div class="spatial-toolbar">
+              <div class="control-group" style="align-items:center">
+                <span class="mcp-sc-label" data-i18n="dataIntel.parcelLabel">Select Parcel:</span>
+                <button type="button" class="pill-btn active" data-parcel="urban" data-i18n="dataIntel.pUrban">#142/8 · Urban MW/U</button>
+                <button type="button" class="pill-btn" data-parcel="logistics" data-i18n="dataIntel.pLogistics">#89/3 · Logistics P/U</button>
+                <button type="button" class="pill-btn" data-parcel="restricted" data-i18n="dataIntel.pRestricted">#311/2 · Risk MN/ZN</button>
+              </div>
+            </div>
+            <div class="spatial-toolbar" style="background:rgba(12,16,26,0.78)">
+              <div class="control-group">
+                <button type="button" class="pill-btn active" data-gis-layer="boundary" data-i18n="dataIntel.layerBoundary">Cadastral Boundary</button>
+                <button type="button" class="pill-btn active" data-gis-layer="envelope" data-i18n="dataIntel.layerEnvelope">Build Envelope</button>
+                <button type="button" class="pill-btn active" data-gis-layer="green" data-i18n="dataIntel.layerGreen">Protected / Green</button>
+                <button type="button" class="pill-btn active" data-gis-layer="infra" data-i18n="dataIntel.layerInfra">Road &amp; Utilities</button>
+              </div>
+            </div>
+
+            <div class="gis-map-wrap">
+              <svg class="gis-svg" viewBox="0 0 640 360" role="img" aria-label="Interactive GIS and MPZP zoning parcel overlay">
+                <defs>
+                  <pattern id="gisGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(56,189,248,0.12)" stroke-width="0.8"/>
+                  </pattern>
+                  <pattern id="greenHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                    <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(52,211,153,0.45)" stroke-width="2.5"/>
+                  </pattern>
+                </defs>
+                <rect width="640" height="360" fill="#070b14"/>
+                <rect width="640" height="360" fill="url(#gisGrid)"/>
+
+                <!-- Surrounding context parcels (subtle cadastral background) -->
+                <g fill="none" stroke="rgba(148,163,184,0.15)" stroke-width="1">
+                  <polygon points="35,70 170,95 190,295 55,310"/>
+                  <polygon points="455,80 605,72 615,268 485,275"/>
+                  <polygon points="150,15 470,15 455,80 170,95"/>
+                </g>
+
+                <!-- Protected / Biologically Active Green Buffer -->
+                <polygon id="gis-poly-green" points="176,265 480,248 485,275 190,295" fill="url(#greenHatch)" stroke="#34D399" stroke-width="1.5" style="transition:all 0.25s ease"/>
+
+                <!-- Cadastral Parcel Boundary -->
+                <polygon id="gis-poly-boundary" points="170,95 455,80 485,275 190,295" fill="rgba(56,189,248,0.08)" stroke="#38BDF8" stroke-width="2.6" style="transition:all 0.25s ease"/>
+
+                <!-- MPZP Max Buildable Envelope -->
+                <polygon id="gis-poly-envelope" points="215,125 420,115 442,248 228,262" fill="rgba(229,184,105,0.18)" stroke="#E5B869" stroke-width="2" stroke-dasharray="7 5" style="transition:all 0.25s ease"/>
+
+                <!-- Public Access Road & Utility Corridor -->
+                <line id="gis-line-road" x1="90" y1="322" x2="550" y2="300" stroke="#818CF8" stroke-width="4" stroke-dasharray="12 6" style="transition:all 0.25s ease"/>
+
+                <!-- Topographic North Compass & HUD -->
+                <g transform="translate(592, 42)" font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8" text-anchor="middle">
+                  <circle cx="0" cy="0" r="18" fill="rgba(7,9,14,0.8)" stroke="rgba(255,255,255,0.16)"/>
+                  <polygon points="0,-13 4,-2 -4,-2" fill="#E5B869"/>
+                  <text x="0" y="10">N</text>
+                </g>
+              </svg>
+              <div class="gis-hud" id="gis-hud-id">PARCEL #142/8 · MPZP MW/U · 4,850 m²</div>
+            </div>
+          </div>
+
+          <!-- Automated Regulatory & Financial Feasibility Readout -->
+          <div class="compare-card">
+            <div class="gis-readout-top">
+              <div>
+                <div class="eyebrow" style="color:var(--cyan);margin-bottom:4px">MPZP · GIS · DUE DILIGENCE</div>
+                <h3 style="margin:0" data-i18n="dataIntel.readoutTitle">Automated MPZP &amp; GIS Feasibility Readout</h3>
+              </div>
+              <div class="gis-score-box">
+                <span class="kpi-lbl" data-i18n="dataIntel.scoreLbl">FEASIBILITY SCORE</span>
+                <strong id="gis-score-val">91 / 100</strong>
+              </div>
+            </div>
+
+            <div class="gis-kpi-grid">
+              <div class="gis-kpi-item">
+                <span class="kpi-lbl" data-i18n="dataIntel.kZone">MPZP Zone</span>
+                <strong id="gis-val-zone">MW/U</strong>
+              </div>
+              <div class="gis-kpi-item">
+                <span class="kpi-lbl" data-i18n="dataIntel.kHeight">Max Height</span>
+                <strong id="gis-val-height">18.0 m</strong>
+              </div>
+              <div class="gis-kpi-item">
+                <span class="kpi-lbl" data-i18n="dataIntel.kPbc">Green / Intensity</span>
+                <strong id="gis-val-pbc">min. 25% / INT 1.80</strong>
+              </div>
+              <div class="gis-kpi-item">
+                <span class="kpi-lbl" data-i18n="dataIntel.kPum">Est. Capacity</span>
+                <strong id="gis-val-pum" style="color:var(--gold)">~5,420 m² PUM/GLA</strong>
+              </div>
+            </div>
+
+            <div class="eyebrow" style="margin:18px 0 10px;color:var(--text-dim)" data-i18n="dataIntel.flagsTitle">Automated Regulatory &amp; Risk Flags</div>
+            <div class="gis-flags" id="gis-flags"></div>
+          </div>
+        </div>
+
+        <!-- Broader Deep Data Analytics Domains -->
+        <div class="dag-panel">
+          <div class="eyebrow" style="color:var(--gold);margin-bottom:14px" data-i18n="dataIntel.domainsTitle">Full-Spectrum Data Analytics Capabilities</div>
+          <div class="analytics-domains-grid" id="analytics-domains-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE DEMO 05: Sovereign Open-Weights AI & Synthetic CV Datasets -->
+    <section id="private-ai">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow" data-i18n="privateAi.eyebrow">LIVE DEMO 04 · SOVEREIGN OPEN-WEIGHTS AI &amp; SYNTHETIC DATA</div>
+          <h2 data-i18n="privateAi.title">Private AI infrastructure &amp; automated Computer Vision datasets</h2>
+          <p data-i18n="privateAi.subtitle"></p>
+        </div>
+
+        <div class="sovereign-grid">
+          <!-- Interactive Synthetic CV Dataset Annotator -->
+          <div class="demo-card">
+            <div class="vector-controls">
+              <span class="mcp-sc-label" data-i18n="privateAi.toggleLabel">Synthetic CV Inspector:</span>
+              <div class="control-group">
+                <button type="button" class="pill-btn" data-cv-mode="clean" data-i18n="privateAi.btnClean">Raw Frame</button>
+                <button type="button" class="pill-btn active" data-cv-mode="bbox" data-i18n="privateAi.btnBbox">COCO BBox + Mask</button>
+                <button type="button" class="pill-btn" data-cv-mode="json" data-i18n="privateAi.btnJson">JSON Annotations</button>
+              </div>
+            </div>
+
+            <div class="cv-stage" id="cv-stage">
+              <img src="assets/images/product-after.jpg" alt="Synthetic training frame for computer vision object detection" class="cv-img" />
+              <!-- Precision SVG COCO Bounding-Box & Segmentation Overlay -->
+              <svg class="cv-overlay" id="cv-overlay" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <!-- Class 1: Primary Bottle Object -->
+                <rect x="572" y="22" width="232" height="638" fill="rgba(56,189,248,0.08)" stroke="#38BDF8" stroke-width="3.5" />
+                <rect x="572" y="22" width="232" height="30" fill="#38BDF8" />
+                <text x="582" y="42" fill="#06080d" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">sku_serum_30ml · 0.996</text>
+
+                <!-- Class 2: Brand Label OCR Zone -->
+                <rect x="592" y="348" width="194" height="226" fill="rgba(229,184,105,0.14)" stroke="#E5B869" stroke-width="3" stroke-dasharray="10 6" />
+                <rect x="592" y="318" width="194" height="30" fill="#E5B869" />
+                <text x="600" y="338" fill="#06080d" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">label_ocr_lock · 0.991</text>
+
+                <!-- Class 3: Gold Dropper Cap -->
+                <rect x="618" y="24" width="140" height="202" fill="rgba(52,211,153,0.10)" stroke="#34D399" stroke-width="2.5" />
+                <text x="818" y="72" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">cap_gold_brushed (0.988)</text>
+
+                <!-- Class 4: Surface Pedestal Segmentation Polygon -->
+                <polygon points="348,655 568,605 830,610 1018,672 955,755 395,755" fill="rgba(129,140,248,0.16)" stroke="#818CF8" stroke-width="2.5" />
+                <text x="364" y="644" fill="#A5B4FC" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">seg_basalt_wet_surface</text>
+              </svg>
+
+              <pre class="cv-json-pane" id="cv-json-pane">{
+  "dataset": "vision_ai_synthetic_cv_v2",
+  "image_id": "synth_batch_0419_basalt.jpg",
+  "resolution": [1376, 768],
+  "generator": "flux2-klein-9b + auto-florence2-seg",
+  "annotations": [
+    { "category": "sku_serum_30ml", "bbox": [572, 22, 232, 638], "confidence": 0.996 },
+    { "category": "label_ocr_lock", "bbox": [592, 348, 194, 226], "ocr_text": "NOIR BOTANICA", "confidence": 0.991 },
+    { "category": "cap_gold_brushed", "bbox": [618, 24, 140, 202], "defect_detected": false, "confidence": 0.988 },
+    { "category": "seg_basalt_wet_surface", "polygon_vertices": 6, "mask_iou": 0.974 }
+  ],
+  "privacy_tier": "AIR_GAPPED_ON_PREM"
+}</pre>
+            </div>
+          </div>
+
+          <!-- Public SaaS vs Sovereign Open-Weights Comparison -->
+          <div class="compare-card">
+            <div class="eyebrow" style="color:var(--gold)">EU AI ACT · ZERO VENDOR LOCK-IN</div>
+            <h3 data-i18n="privateAi.compareTitle">Public SaaS APIs vs. Vision::AI Sovereign Stack</h3>
+            <div class="compare-table-wrap">
+              <table class="radar-table">
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Public SaaS</th>
+                    <th style="color:var(--emerald)">Vision::AI Sovereign</th>
+                  </tr>
+                </thead>
+                <tbody id="sovereign-tbody"></tbody>
+              </table>
+            </div>
+            <div class="demo-meta" style="margin-top:18px">
+              <span class="chip chip-cyan">Qwen3 / DeepSeek</span>
+              <span class="chip chip-gold">Flux.2 / Wan 2.2</span>
+              <span class="chip">Florence-2 · vLLM</span>
+              <span class="chip">Docker · On-Prem GPU</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engagement Models (Executive, No Low-Ball Pricing) -->
+    <section id="engagements">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow" data-i18n="engagements.eyebrow">ENGAGEMENT MODELS</div>
+          <h2 data-i18n="engagements.title">Built for ambitious teams — not commodity hourly work</h2>
+          <p data-i18n="engagements.subtitle"></p>
+        </div>
+
+        <div class="pricing-grid" id="engagements-grid"></div>
+      </div>
+    </section>
+
+    <!-- Executive Technical Discovery Brief Builder -->
+    <section id="discovery">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow" data-i18n="discovery.eyebrow">TECHNICAL DISCOVERY BRIEF</div>
+          <h2 data-i18n="discovery.title">Configure your frontier architecture brief</h2>
+          <p data-i18n="discovery.subtitle"></p>
+        </div>
+
+        <div class="estimator-card">
+          <div>
+            <span class="est-label" data-i18n="discovery.stepVerticals">1. Frontier capabilities of interest</span>
+            <div class="service-chips" id="vertical-chips"></div>
+
+            <span class="est-label" data-i18n="discovery.stepInfra">2. Target infrastructure &amp; privacy model</span>
+            <div class="urgency-row" id="infra-row"></div>
+
+            <span class="est-label" data-i18n="discovery.stepTrack">3. Preferred engagement track</span>
+            <div class="urgency-row" id="track-row"></div>
+
+            <label class="est-label" for="brief-notes" data-i18n="discovery.stepNotes">4. Operational bottleneck or R&amp;D goal (optional)</label>
+            <textarea id="brief-notes" class="notes-input"></textarea>
+          </div>
+
+          <div class="est-summary">
+            <div class="eyebrow" style="margin-bottom:0;color:var(--cyan)" data-i18n="discovery.summaryTitle">STRUCTURED DISCOVERY BRIEF</div>
+            <pre class="brief-preview" id="brief-preview"></pre>
+
+            <div class="est-actions">
+              <button type="button" class="btn btn-primary" id="copy-brief-btn" data-i18n="discovery.copyBtn">Copy Technical Brief</button>
+              <a href="#" class="btn btn-secondary" id="email-brief-btn" data-i18n="discovery.emailBtn">Send to Vision::AI</a>
+            </div>
+
+            <div class="direct-links">
+              <span data-i18n="discovery.directLabel">Direct channels:</span>
+              <a id="link-email" href="#">Email</a>
+              <span>·</span>
+              <a id="link-contra" href="#" target="_blank" rel="noopener">Contra</a>
+              <span>·</span>
+              <a id="link-useme" href="#" target="_blank" rel="noopener">Useme</a>
+              <span>·</span>
+              <a id="link-github" href="#" target="_blank" rel="noopener">GitHub</a>
+              <span>·</span>
+              <a id="link-telegram" href="#" target="_blank" rel="noopener">Telegram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footer-brand">Vision::AI FRONTIER LAB</strong> · <span id="footer-location"></span>
+        <div style="margin-top:4px" data-i18n="footer.tagline"></div>
+      </div>
+      <div data-i18n="footer.rights"></div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/spatial-demo.js"></script>
+  <script src="assets/js/mcp-demo.js"></script>
+  <script src="assets/js/geointel-demo.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
