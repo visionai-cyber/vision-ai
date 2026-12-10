@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="assets/images/logo-poster.jpg" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
@@ -15,12 +16,10 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Vision::AI Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#E5B869" stroke-width="2" />
-            <polygon points="12,6 17,9 12,12 7,9" fill="#38BDF8" />
-            <path d="M12 12V20" stroke="#E5B869" stroke-width="1.8" />
-          </svg>
+        <span class="brand-mark brand-mark-video" aria-hidden="true">
+          <video class="brand-logo-video" autoplay loop muted playsinline preload="auto" poster="assets/images/logo-poster.jpg">
+            <source src="assets/video/logo-loop.mp4" type="video/mp4" />
+          </video>
         </span>
         <span id="brand-name">Vision::AI</span>
         <span class="brand-suffix" id="brand-suffix">PROPTECH &amp; BIM LAB</span>
@@ -519,9 +518,16 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <strong id="footer-brand">Vision::AI PROPTECH &amp; BIM LAB</strong> · <span id="footer-location"></span>
-        <div style="margin-top:4px" data-i18n="footer.tagline"></div>
+      <div class="footer-brand-wrap">
+        <span class="brand-mark brand-mark-video brand-mark-sm" aria-hidden="true">
+          <video class="brand-logo-video" autoplay loop muted playsinline preload="metadata" poster="assets/images/logo-poster.jpg">
+            <source src="assets/video/logo-loop.mp4" type="video/mp4" />
+          </video>
+        </span>
+        <div>
+          <strong id="footer-brand">Vision::AI PROPTECH &amp; BIM LAB</strong> · <span id="footer-location"></span>
+          <div style="margin-top:4px" data-i18n="footer.tagline"></div>
+        </div>
       </div>
       <div data-i18n="footer.rights"></div>
     </div>
