@@ -2,12 +2,12 @@
   const cfg = window.STUDIO_CONFIG || {};
   const dicts = window.I18N || {};
 
-  let currentLang = localStorage.getItem("vision_ai_lang") || "en";
-  if (!dicts[currentLang]) currentLang = "en";
+  let currentLang = localStorage.getItem("vision_ai_lang") || "pl";
+  if (!dicts[currentLang]) currentLang = "pl";
 
   const state = {
-    verticals: new Set(["mcp", "synthetic"]),
-    infra: "hybrid",
+    verticals: new Set(["gis", "bim"]),
+    infra: "developer",
     track: "sprint",
     notes: ""
   };
@@ -18,10 +18,13 @@
 
   function applyBrandConfig() {
     const brandName = cfg.brandName || "Vision::AI";
-    const brandSuffix = cfg.brandSuffix || "FRONTIER LAB";
-    document.getElementById("brand-name").textContent = brandName;
-    document.getElementById("brand-suffix").textContent = brandSuffix;
-    document.getElementById("footer-brand").textContent = `${brandName} ${brandSuffix}`;
+    const brandSuffix = cfg.brandSuffix || "PROPTECH & BIM LAB";
+    const bn = document.getElementById("brand-name");
+    const bs = document.getElementById("brand-suffix");
+    const fb = document.getElementById("footer-brand");
+    if (bn) bn.textContent = brandName;
+    if (bs) bs.textContent = brandSuffix;
+    if (fb) fb.textContent = `${brandName} ${brandSuffix}`;
 
     const pill = document.getElementById("availability-pill");
     if (pill && cfg.availability === false) pill.style.display = "none";
@@ -45,10 +48,12 @@
   }
 
   function renderPillars(t) {
-    document.getElementById("pillars-grid").innerHTML = t.pillars.cards
+    const el = document.getElementById("pillars-grid");
+    if (!el || !t.pillars?.cards) return;
+    el.innerHTML = t.pillars.cards
       .map(
-        (card, idx) => `
-        <article class="pillar-card ${idx === 4 ? "featured-wide" : ""}">
+        (card) => `
+        <article class="pillar-card">
           <div class="pillar-tag">${card.tag}</div>
           <h3>${card.title}</h3>
           <p>${card.desc}</p>
@@ -60,118 +65,68 @@
       .join("");
   }
 
-  function renderAnalyticsDomains(t) {
-    const el = document.getElementById("analytics-domains-grid");
-    if (!el || !t.dataIntel?.domains) return;
-    el.innerHTML = t.dataIntel.domains
-      .map(
-        (d) => `
-        <div class="flow-node">
-          <div class="flow-node-head">${d.tag}</div>
-          <h4>${d.title}</h4>
-          <p>${d.desc}</p>
-        </div>`
-      )
-      .join("");
-  }
-
-  function renderSpatialSpecs(t) {
-    document.getElementById("spatial-specs-list").innerHTML = t.spatial.specList
-      .map((item) => `<li>${item}</li>`)
-      .join("");
-  }
-
-  function renderDag(t) {
-    document.getElementById("dag-flow").innerHTML = t.synthetic.dagNodes
-      .map(
-        (n) => `
-        <div class="flow-node">
-          <div class="flow-node-head">${n.head}</div>
-          <h4>${n.title}</h4>
-          <p>${n.desc}</p>
-        </div>`
-      )
-      .join("");
-  }
-
-  function renderSovereignTable(t) {
-    document.getElementById("sovereign-tbody").innerHTML = t.privateAi.rows
-      .map(
-        (r) => `
-        <tr>
-          <td><strong>${r.k}</strong></td>
-          <td style="color:var(--text-muted)">${r.pub}</td>
-          <td style="color:var(--emerald);font-weight:600">${r.priv}</td>
-        </tr>`
-      )
-      .join("");
-  }
-
-  function renderCases(t) {
-    const grid = document.getElementById("cases-grid");
-    if (!grid || !t.cases?.items) return;
-    grid.innerHTML = t.cases.items
-      .map(
-        (c) => `
-        <article class="case-card ${c.featured ? "case-featured" : ""}">
-          <div class="pillar-tag">${c.tag}</div>
-          <h3>${c.title}</h3>
-          <p>${c.desc}</p>
-          <div class="case-metrics">
-            ${c.metrics.map((m) => `<span class="metric-pill">${m}</span>`).join("")}
-          </div>
-          ${
-            c.pdfs && c.pdfs.length
-              ? `<div class="case-pdfs">
-                  ${c.pdfs
-                    .map(
-                      (p) =>
-                        `<a href="${p.url}" target="_blank" rel="noopener" class="btn ${p.primary ? "btn-primary" : "btn-secondary"} btn-sm">${p.label}</a>`
-                    )
-                    .join("")}
-                </div>`
-              : ""
-          }
-          <div class="case-footer">
-            <div class="demo-meta" style="margin-top:0">
-              ${c.stack.map((s) => `<span class="chip">${s}</span>`).join("")}
+  function renderImpact(t) {
+    const barsEl = document.getElementById("impact-bars");
+    if (barsEl && t.workflow?.bars) {
+      barsEl.innerHTML = t.workflow.bars
+        .map(
+          (b) => `
+          <div class="impact-bar-row">
+            <div class="impact-bar-label">
+              <span>${b.label}</span>
+              <span class="impact-bar-delta">${b.delta}</span>
             </div>
-          </div>
-        </article>`
-      )
-      .join("");
+            <div class="impact-track-pair">
+              <div class="impact-track-line">
+                <span class="impact-track-who">${t.workflow.tradLabel}</span>
+                <div class="impact-bar-track"><div class="impact-bar-fill trad" style="width:${b.tradPct}%"></div></div>
+                <span class="impact-track-val">${b.tradVal}</span>
+              </div>
+              <div class="impact-track-line">
+                <span class="impact-track-who" style="color:var(--gold)">Vision::AI</span>
+                <div class="impact-bar-track"><div class="impact-bar-fill vision" style="width:${b.visionPct}%"></div></div>
+                <span class="impact-track-val" style="color:var(--text);font-weight:700">${b.visionVal}</span>
+              </div>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    const kpisEl = document.getElementById("impact-kpis");
+    if (kpisEl && t.workflow?.kpis) {
+      kpisEl.innerHTML = t.workflow.kpis
+        .map(
+          (k) => `
+          <div class="impact-kpi-card">
+            <div class="impact-kpi-val">${k.val}</div>
+            <div class="impact-kpi-title">${k.title}</div>
+            <p class="impact-kpi-desc">${k.desc}</p>
+          </div>`
+        )
+        .join("");
+    }
   }
 
-  function renderEngagements(t) {
-    const trackIds = ["sprint", "deploy", "partner"];
-    const grid = document.getElementById("engagements-grid");
-    grid.innerHTML = t.engagements.models
+  function renderPartners(t) {
+    const el = document.getElementById("partners-grid");
+    if (!el || !t.partners?.cards) return;
+    el.innerHTML = t.partners.cards
       .map(
-        (m, idx) => `
-        <article class="price-card ${idx === 0 ? "featured" : ""}">
-          ${idx === 0 ? `<span class="popular-badge">${t.engagements.recommended}</span>` : ""}
-          <div class="price-tag">${m.tag}</div>
-          <h3>${m.title}</h3>
-          <div class="price-sub">${m.subtitle}</div>
-          <p class="price-desc">${m.desc}</p>
-          <ul class="bullet-list">
-            ${m.bullets.map((b) => `<li>${b}</li>`).join("")}
-          </ul>
-          <a href="#discovery" class="btn ${idx === 0 ? "btn-primary" : "btn-secondary"}" data-select-track="${trackIds[idx]}">${m.cta}</a>
+        (p) => `
+        <article class="partner-card ${p.featured ? "featured-wl" : ""}">
+          <div class="pillar-tag">${p.tag}</div>
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <div class="partner-outcome">${p.outcome}</div>
         </article>`
       )
       .join("");
-
-    grid.querySelectorAll("[data-select-track]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.track = btn.dataset.selectTrack;
-        renderDiscovery(dicts[currentLang]);
-      });
-    });
   }
 
   function renderDiscovery(t) {
     const d = t.discovery;
+    if (!d) return;
 
     const vEl = document.getElementById("vertical-chips");
     vEl.innerHTML = d.verticals
@@ -235,20 +190,20 @@
 
     const isPl = currentLang === "pl";
     const lines = [
-      `[${cfg.brandName || "Vision::AI"} — ${isPl ? "BRIEF ARCHITEKTONICZNY" : "TECHNICAL DISCOVERY BRIEF"}]`,
-      `${isPl ? "Obszary R&D" : "Frontier Scope"}: ${selectedVerts.join(" + ")}`,
-      `${isPl ? "Infrastruktura" : "Target Infra"}: ${infraLbl}`,
-      `${isPl ? "Model współpracy" : "Engagement"}: ${trackLbl}`
+      `[${cfg.brandName || "Vision::AI"} — ${isPl ? "BRIEF B2B" : "B2B BRIEF"}]`,
+      `${isPl ? "Zakres" : "Scope"}: ${selectedVerts.join(" + ")}`,
+      `${isPl ? "Podmiot" : "Partner"}: ${infraLbl}`,
+      `${isPl ? "Model" : "Model"}: ${trackLbl}`
     ];
     if (state.notes.trim()) {
-      lines.push(`${isPl ? "Kontekst / Cel" : "Objective"}: ${state.notes.trim()}`);
+      lines.push(`${isPl ? "Projekt / Cel" : "Project / Goal"}: ${state.notes.trim()}`);
     }
 
     const text = lines.join("\n");
     document.getElementById("brief-preview").textContent = text;
 
     const emailBtn = document.getElementById("email-brief-btn");
-    const subject = encodeURIComponent(`Vision::AI Discovery — ${trackLbl}`);
+    const subject = encodeURIComponent(`Vision::AI B2B — ${trackLbl}`);
     emailBtn.href = `mailto:${cfg.email || "vision.ai.architecture@gmail.com"}?subject=${subject}&body=${encodeURIComponent(text)}`;
   }
 
@@ -270,76 +225,66 @@
     });
 
     const locEl = document.getElementById("footer-location");
-    if (locEl && cfg.location) locEl.textContent = cfg.location[lang] || cfg.location.en;
+    if (locEl) {
+      locEl.textContent =
+        cfg.location && cfg.location[lang]
+          ? cfg.location[lang]
+          : lang === "pl"
+          ? "Polska / UE · Współpraca B2B"
+          : "Poland / EU · B2B Partnerships";
+    }
 
     renderPillars(t);
-    renderSpatialSpecs(t);
-    renderDag(t);
-    renderAnalyticsDomains(t);
-    renderSovereignTable(t);
-    renderCases(t);
-    renderEngagements(t);
+    renderImpact(t);
+    renderPartners(t);
     renderDiscovery(t);
-    if (typeof window.rerenderGeoIntel === "function") window.rerenderGeoIntel();
+
+    if (typeof window.onStudioLangChange === "function") {
+      window.onStudioLangChange(lang);
+    }
   }
 
-  function initSliders() {
-    document.querySelectorAll("[data-slider]").forEach((slider) => {
-      const range = slider.querySelector(".ba-range");
-      const update = (val) => slider.style.setProperty("--pos", `${val}%`);
-      update(range.value);
-      range.addEventListener("input", (e) => {
-        slider.classList.add("interacted");
-        update(e.target.value);
+  function initEvents() {
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    const notesEl = document.getElementById("brief-notes");
+    if (notesEl) {
+      notesEl.addEventListener("input", (e) => {
+        state.notes = e.target.value;
+        updateBriefPreview(dicts[currentLang]);
       });
-    });
-  }
-
-  function initCvInspector() {
-    const stage = document.getElementById("cv-stage");
-    document.querySelectorAll("[data-cv-mode]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const mode = btn.dataset.cvMode;
-        stage.classList.remove("mode-clean", "mode-bbox", "mode-json");
-        stage.classList.add(`mode-${mode}`);
-        document.querySelectorAll("[data-cv-mode]").forEach((b) => b.classList.toggle("active", b === btn));
-      });
-    });
-  }
-
-  function initDiscoveryActions() {
-    document.getElementById("brief-notes").addEventListener("input", (e) => {
-      state.notes = e.target.value;
-      updateBriefPreview(dicts[currentLang]);
-    });
+    }
 
     const copyBtn = document.getElementById("copy-brief-btn");
-    copyBtn.addEventListener("click", async () => {
-      const text = document.getElementById("brief-preview").textContent;
-      try {
-        await navigator.clipboard.writeText(text);
-        const orig = dicts[currentLang].discovery.copyBtn;
-        copyBtn.textContent = dicts[currentLang].discovery.copiedBtn;
-        setTimeout(() => {
-          copyBtn.textContent = orig;
-        }, 1800);
-      } catch {
-        window.prompt("Copy brief:", text);
-      }
-    });
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        const text = document.getElementById("brief-preview").textContent;
+        const t = dicts[currentLang];
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = t.discovery.copiedBtn;
+          setTimeout(() => {
+            copyBtn.textContent = dicts[currentLang].discovery.copyBtn;
+          }, 2000);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          copyBtn.textContent = t.discovery.copiedBtn;
+          setTimeout(() => {
+            copyBtn.textContent = dicts[currentLang].discovery.copyBtn;
+          }, 2000);
+        }
+      });
+    }
   }
 
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
-  });
-
   applyBrandConfig();
-  initSliders();
-  initCvInspector();
-  initDiscoveryActions();
+  initEvents();
   applyLanguage(currentLang);
-
-  if (typeof window.initSpatialViewport === "function") window.initSpatialViewport();
-  if (typeof window.initMcpSimulator === "function") window.initMcpSimulator();
-  if (typeof window.initGeoIntelDemo === "function") window.initGeoIntelDemo();
 })();

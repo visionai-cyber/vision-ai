@@ -20,12 +20,12 @@ window.initMcpSimulator = function () {
         { agent: "OUTREACH_MCP", tool: "mcp://crm.create_brief", ms: 190, badge: "DISPATCHED", detail: "Drafted custom technical proposal & pushed priority alert to executive Slack" }
       ]
     },
-    qa: {
+    bim: {
       steps: [
-        { agent: "STUDIO_API", tool: "mcp://comfyui.queue_dag", ms: 840, badge: "RENDERED", detail: "Dispatched Flux.2 + ControlNet batch (24 SKU variants) to serverless GPU worker" },
-        { agent: "VLM_JUDGE", tool: "mcp://florence2.eval_label", ms: 290, badge: "CHECKED", detail: "OCR & geometry diff verified 23/24 renders · 1 minor label warp flagged on #17" },
-        { agent: "AUTO_HEAL", tool: "mcp://comfyui.rerender_node", ms: 460, badge: "HEALED", detail: "Invalidated only frame #17 (disk-first cache) · Re-rendered with lock strength 0.96 -> PASS" },
-        { agent: "CDN_AGENT", tool: "mcp://edge.publish_pack", ms: 165, badge: "LIVE", detail: "Upscaled 4x (300 DPI) · Published 9:16, 1:1 & 16:9 campaign pack to client CDN" }
+        { agent: "DEM_PARSER", tool: "mcp://geoportal.sample_nmt", ms: 290, badge: "MAPPED", detail: "Sampled 3D NMT/DEM elevation grid (5.2m W→E slope) · Generated Archicad 3D terrain mesh" },
+        { agent: "BIM_SOLVER", tool: "mcp://archicad.build_variants", ms: 610, badge: "MODELED", detail: "Generated 3 massing concepts (A/B/C) with slope-embedded -1 garage (0 ramp loss) & roof terrace" },
+        { agent: "WT_GUARDRAIL", tool: "policy://wt2026.verify_all", ms: 95, badge: "PASS", detail: "Checked §12 setbacks, §6 height limit, daylighting & min. 1.0 parking ratio -> 100% compliant" },
+        { agent: "VE_FINANCE", tool: "mcp://finance.calc_bankable", ms: 160, badge: "SCORED", detail: "Computed PUM/CAPEX/EBIT across 3 variants · Best option: +14.2% PUM, IRR 23.0% (Model B)" }
       ]
     },
     mpzp: {
@@ -38,7 +38,7 @@ window.initMcpSimulator = function () {
     }
   };
 
-  let activeScenario = "erp";
+  let activeScenario = "mpzp";
   let running = false;
   let timers = [];
 

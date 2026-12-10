@@ -4,13 +4,13 @@
  */
 window.STUDIO_CONFIG = {
   brandName: "Vision::AI",
-  brandSuffix: "FRONTIER LAB",
+  brandSuffix: "PROPTECH & BIM LAB",
   domain: "visionai-cyber.github.io/vision-ai",
   email: "vision.ai.architecture@gmail.com",
   availability: true,
   location: {
-    en: "EU / Poland (CET) · Global Remote R&D",
-    pl: "UE / Polska (CET) · Zdalne R&D na cały świat"
+    pl: "Polska / UE (CET) · Analizy Nieruchomości, BIM 3D & B2B",
+    en: "Poland / EU (CET) · Real Estate Analytics, 3D BIM & B2B"
   },
   socials: {
     contra: "https://contra.com/",
