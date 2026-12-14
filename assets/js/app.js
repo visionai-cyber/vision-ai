@@ -380,6 +380,9 @@
     if (typeof window.onStudioLangChange === "function") {
       window.onStudioLangChange(lang);
     }
+    if (typeof window.updateEngineLang === "function") {
+      window.updateEngineLang(lang);
+    }
   }
 
   function initEvents() {

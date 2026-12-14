@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/jpeg" href="assets/images/logo-poster.jpg" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261214" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261214b" />
 </head>
 <body>
   <!-- Header -->
@@ -26,12 +26,12 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#investment-engine" data-i18n="nav.engine">Silnik inwestycyjny</a>
         <a href="#sample-analyses" data-i18n="nav.analyses">Przykładowe analizy</a>
         <a href="#pillars" data-i18n="nav.pillars">Możliwości</a>
         <a href="#workflow" data-i18n="nav.workflow">Jak działamy</a>
         <a href="#real-estate" data-i18n="nav.realEstate">Koncepcje &amp; GIS</a>
         <a href="#partners" data-i18n="nav.partners">Współpraca B2B</a>
-        <a href="#data-intel" data-i18n="nav.dataIntel">Demo GIS</a>
       </nav>
 
       <div class="header-actions">
@@ -101,16 +101,379 @@
       </div>
     </section>
 
+    <!-- PROPRIETARY INVESTMENT ENGINE — INTERACTIVE ANIMATION -->
+    <section id="investment-engine">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow" data-i18n="engine.eyebrow">AUTORSKI SILNIK INWESTYCYJNY · LIVE FLOW</div>
+          <h2 data-i18n="engine.title">Jak zamieniamy numer działki w pewną decyzję i wyższy zysk</h2>
+          <p data-i18n="engine.subtitle">Zamiast tygodni ręcznych analiz i jednej koncepcji „na oko”, nasz autorski silnik łączy dane urzędowe GIS, prawo budowlane, modele 3D BIM oraz inżynierię wartości w jeden automatyczny proces.</p>
+        </div>
+
+        <div class="engine-shell" id="engine-shell" data-step="0">
+          <!-- Left: Animated Visual Stage -->
+          <div class="engine-stage-card">
+            <div class="engine-stage-top">
+              <div class="engine-stage-badge">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="engine-step-tag">ETAP 01 / 05 · POBÓR GIS &amp; NMT</span>
+              </div>
+              <div class="engine-controls">
+                <button type="button" class="engine-ctrl-btn" id="engine-prev-btn" aria-label="Poprzedni etap">←</button>
+                <button type="button" class="engine-ctrl-btn engine-play-btn" id="engine-toggle-btn" aria-label="Pauza / Odtwórz">❚❚ Pauza</button>
+                <button type="button" class="engine-ctrl-btn" id="engine-next-btn" aria-label="Następny etap">→</button>
+              </div>
+            </div>
+
+            <!-- Interactive Animated SVG Blueprint / 3D Massing / Financial Engine -->
+            <div class="engine-svg-wrap">
+              <svg class="engine-svg" viewBox="0 0 760 410" role="img" aria-label="Animacja działania autorskiego silnika inwestycyjnego Vision::AI">
+                <defs>
+                  <pattern id="engGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+                    <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(56,189,248,0.10)" stroke-width="0.8" />
+                  </pattern>
+                  <linearGradient id="engScanGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="rgba(56,189,248,0)" />
+                    <stop offset="50%" stop-color="rgba(56,189,248,0.42)" />
+                    <stop offset="100%" stop-color="rgba(56,189,248,0)" />
+                  </linearGradient>
+                  <linearGradient id="engWallL" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2c3e5e" />
+                    <stop offset="100%" stop-color="#172338" />
+                  </linearGradient>
+                  <linearGradient id="engWallR" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1d2b44" />
+                    <stop offset="100%" stop-color="#0f172a" />
+                  </linearGradient>
+                  <linearGradient id="engRoofGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f2cd86" />
+                    <stop offset="100%" stop-color="#c9933b" />
+                  </linearGradient>
+                  <linearGradient id="engEbitGrad" x1="0" y1="1" x2="0" y2="0">
+                    <stop offset="0%" stop-color="#38BDF8" />
+                    <stop offset="100%" stop-color="#34D399" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Background Blueprint -->
+                <rect width="760" height="410" rx="14" fill="#060a13" />
+                <rect width="760" height="410" rx="14" fill="url(#engGrid)" />
+
+                <!-- Isometric Parcel Ground Plane (always visible) -->
+                <g class="eng-layer eng-ground">
+                  <!-- Terrain slope contour lines (NMT/DEM) -->
+                  <path d="M 110 248 Q 270 218 420 264 T 650 220" fill="none" stroke="rgba(56,189,248,0.22)" stroke-width="1.2" stroke-dasharray="4 4" />
+                  <path d="M 95 278 Q 260 250 430 296 T 665 252" fill="none" stroke="rgba(56,189,248,0.18)" stroke-width="1.2" stroke-dasharray="4 4" />
+                  <path d="M 135 218 Q 280 192 425 232 T 635 190" fill="none" stroke="rgba(56,189,248,0.16)" stroke-width="1.2" stroke-dasharray="4 4" />
+
+                  <!-- Public road access -->
+                  <polygon points="88,284 360,378 408,360 136,266" fill="rgba(129,140,248,0.16)" stroke="rgba(129,140,248,0.45)" stroke-width="1.2" />
+                  <line x1="112" y1="275" x2="384" y2="369" stroke="rgba(129,140,248,0.65)" stroke-width="1.6" stroke-dasharray="8 6" />
+                  <text x="150" y="334" fill="#A5B4FC" font-family="JetBrains Mono, monospace" font-size="10.5" transform="rotate(19 150 334)">DROGA PUBLICZNA · ZJAZD</text>
+
+                  <!-- Main Parcel Polygon -->
+                  <polygon class="eng-parcel-poly" points="168,242 424,154 636,228 380,322" fill="rgba(56,189,248,0.09)" stroke="#38BDF8" stroke-width="2.4" />
+                  <!-- Parcel Corner Pins -->
+                  <circle cx="168" cy="242" r="4" fill="#38BDF8" />
+                  <circle cx="424" cy="154" r="4" fill="#38BDF8" />
+                  <circle cx="636" cy="228" r="4" fill="#38BDF8" />
+                  <circle cx="380" cy="322" r="4" fill="#38BDF8" />
+                </g>
+
+                <!-- STEP 1 LAYER: GIS Laser Scan & Elevation Readouts -->
+                <g class="eng-layer eng-step-1">
+                  <rect class="eng-scan-beam" x="150" y="135" width="76" height="205" fill="url(#engScanGrad)" />
+                  <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+                    <rect x="44" y="42" width="212" height="48" rx="10" fill="rgba(10,16,28,0.92)" stroke="rgba(56,189,248,0.5)" />
+                    <text x="58" y="62" fill="#38BDF8">GUGiK ULDK · NMT 3D</text>
+                    <text x="58" y="80" fill="#E2E8F0">Pow.: 5 400 m² · Spadek 5,0 m</text>
+
+                    <rect x="520" y="138" width="184" height="36" rx="8" fill="rgba(10,16,28,0.9)" stroke="rgba(56,189,248,0.4)" />
+                    <text x="534" y="160" fill="#93C5FD">Rzędna N: 248.4 m n.p.m.</text>
+
+                    <rect x="424" y="328" width="184" height="36" rx="8" fill="rgba(10,16,28,0.9)" stroke="rgba(56,189,248,0.4)" />
+                    <text x="438" y="350" fill="#93C5FD">Rzędna S: 243.4 m n.p.m.</text>
+                  </g>
+                </g>
+
+                <!-- STEP 2 LAYER: MPZP + WT 2026 Zoning Envelope & Green Area -->
+                <g class="eng-layer eng-step-2">
+                  <!-- PBC Green Zone -->
+                  <polygon points="424,154 636,228 576,250 364,176" fill="rgba(52,211,153,0.18)" stroke="#34D399" stroke-width="1.6" stroke-dasharray="5 4" />
+                  <!-- Buildable Envelope -->
+                  <polygon points="222,238 408,174 558,226 372,292" fill="rgba(229,184,105,0.16)" stroke="#E5B869" stroke-width="2.2" stroke-dasharray="7 4" />
+                  <!-- Setback / Collision Exclusion -->
+                  <polygon points="168,242 222,238 372,292 380,322" fill="rgba(248,113,113,0.14)" stroke="#F87171" stroke-width="1.4" />
+                  <!-- Height Limit Envelope Wireframe -->
+                  <line x1="222" y1="238" x2="222" y2="148" stroke="rgba(229,184,105,0.45)" stroke-dasharray="4 4" />
+                  <line x1="408" y1="174" x2="408" y2="84" stroke="rgba(229,184,105,0.45)" stroke-dasharray="4 4" />
+                  <line x1="558" y1="226" x2="558" y2="136" stroke="rgba(229,184,105,0.45)" stroke-dasharray="4 4" />
+                  <polygon points="222,148 408,84 558,136 372,202" fill="rgba(229,184,105,0.05)" stroke="rgba(229,184,105,0.6)" stroke-width="1.3" stroke-dasharray="5 4" />
+
+                  <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+                    <rect x="44" y="42" width="234" height="52" rx="10" fill="rgba(10,16,28,0.92)" stroke="rgba(229,184,105,0.55)" />
+                    <text x="58" y="63" fill="#E5B869">MPZP MW.4 + WT 2026</text>
+                    <text x="58" y="82" fill="#E2E8F0">H max 16 m · PBC ≥ 25% · 1,2 m.p.</text>
+
+                    <rect x="520" y="64" width="194" height="32" rx="8" fill="rgba(16,42,35,0.9)" stroke="#34D399" />
+                    <text x="534" y="84" fill="#34D399">✓ STREFY &amp; LINIE ZGODNE</text>
+                  </g>
+                </g>
+
+                <!-- STEP 3 & 4 LAYER: Isometric 3D BIM Massing (Base vs Optimized VE) -->
+                <g class="eng-layer eng-step-34">
+                  <!-- Underground Garage -2 (shown in Step 3 as expensive red block, eliminated in Step 4!) -->
+                  <g class="eng-garage-minus2">
+                    <polygon points="260,264 388,310 526,260 526,286 388,336 260,290" fill="rgba(248,113,113,0.28)" stroke="#F87171" stroke-width="1.8" stroke-dasharray="5 3" />
+                    <line x1="256" y1="276" x2="532" y2="322" class="eng-strike-line" stroke="#F87171" stroke-width="3" />
+                    <rect x="46" y="330" width="248" height="36" rx="8" fill="rgba(45,14,18,0.92)" stroke="#F87171" />
+                    <text x="60" y="352" fill="#FCA5A5" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700">GARAŻ -2 WYELIMINOWANY (-6,36 mln zł)</text>
+                  </g>
+
+                  <!-- Slope-embedded Garage -1 (Smart plinth) -->
+                  <g class="eng-plinth">
+                    <polygon points="256,238 386,284 528,232 398,186" fill="#1e293b" stroke="#64748b" stroke-width="1.2" />
+                    <polygon points="256,238 386,284 386,304 256,258" fill="#151f30" stroke="#475569" stroke-width="1.2" />
+                    <polygon points="386,284 528,232 528,252 386,304" fill="#0f172a" stroke="#475569" stroke-width="1.2" />
+                  </g>
+
+                  <!-- Building A (Left Isometric 3D Block) -->
+                  <g class="eng-bldg eng-bldg-a">
+                    <polygon points="268,230 356,261 356,162 268,131" fill="url(#engWallL)" stroke="rgba(229,184,105,0.55)" stroke-width="1.3" />
+                    <polygon points="356,261 424,236 424,137 356,162" fill="url(#engWallR)" stroke="rgba(229,184,105,0.45)" stroke-width="1.3" />
+                    <polygon points="268,131 336,106 424,137 356,162" fill="url(#engRoofGold)" stroke="#f6dfa8" stroke-width="1.2" />
+                    <!-- Floor lines -->
+                    <line x1="268" y1="156" x2="356" y2="187" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
+                    <line x1="268" y1="181" x2="356" y2="212" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
+                    <line x1="268" y1="206" x2="356" y2="237" stroke="rgba(56,189,248,0.45)" stroke-width="1.2" />
+                  </g>
+
+                  <!-- Building B (Right Isometric 3D Block) -->
+                  <g class="eng-bldg eng-bldg-b">
+                    <polygon points="392,222 466,248 466,158 392,132" fill="url(#engWallL)" stroke="rgba(56,189,248,0.55)" stroke-width="1.3" />
+                    <polygon points="466,248 524,226 524,136 466,158" fill="url(#engWallR)" stroke="rgba(56,189,248,0.45)" stroke-width="1.3" />
+                    <polygon points="392,132 450,110 524,136 466,158" fill="url(#engRoofGold)" stroke="#f6dfa8" stroke-width="1.2" />
+                    <!-- Floor lines -->
+                    <line x1="392" y1="156" x2="466" y2="182" stroke="rgba(229,184,105,0.45)" stroke-width="1.2" />
+                    <line x1="392" y1="180" x2="466" y2="206" stroke="rgba(229,184,105,0.45)" stroke-width="1.2" />
+                    <line x1="392" y1="204" x2="466" y2="230" stroke="rgba(229,184,105,0.45)" stroke-width="1.2" />
+                  </g>
+
+                  <!-- Step 3 Callout -->
+                  <g class="eng-callout-3" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+                    <rect x="44" y="42" width="240" height="52" rx="10" fill="rgba(10,16,28,0.92)" stroke="rgba(56,189,248,0.55)" />
+                    <text x="58" y="63" fill="#38BDF8">3D BIM · 4 WARIANTY PZT</text>
+                    <text x="58" y="82" fill="#E2E8F0">76 lokali + 468 m² usług</text>
+                  </g>
+
+                  <!-- Step 4 Value Engineering Mini Chart -->
+                  <g class="eng-ve-chart" transform="translate(534, 42)">
+                    <rect width="194" height="148" rx="12" fill="rgba(10,16,28,0.94)" stroke="rgba(229,184,105,0.6)" stroke-width="1.5" />
+                    <text x="14" y="24" fill="#E5B869" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">VALUE ENGINEERING</text>
+                    <!-- Base Bar -->
+                    <text x="14" y="128" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">BAZA</text>
+                    <rect x="22" y="86" width="44" height="28" rx="4" fill="rgba(148,163,184,0.35)" />
+                    <text x="44" y="80" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">+4,5M</text>
+                    <!-- Optimized Bar -->
+                    <text x="106" y="128" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="9.5">G1-OPT</text>
+                    <rect class="eng-ve-bar-opt" x="104" y="44" width="54" height="70" rx="5" fill="url(#engEbitGrad)" />
+                    <text x="131" y="38" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" text-anchor="middle">+17,0M</text>
+                    <text x="97" y="142" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" text-anchor="middle">EBIT +12,48 mln zł ▲</text>
+                  </g>
+                </g>
+
+                <!-- STEP 5 LAYER: Bankable Verdict Card + Cash Flow Curve -->
+                <g class="eng-layer eng-step-5">
+                  <rect x="38" y="34" width="684" height="342" rx="16" fill="rgba(7,12,22,0.94)" stroke="rgba(52,211,153,0.55)" stroke-width="1.8" />
+                  <!-- Header -->
+                  <rect x="60" y="54" width="166" height="28" rx="14" fill="rgba(52,211,153,0.18)" stroke="#34D399" />
+                  <text x="143" y="72" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" text-anchor="middle">✓ WERDYKT: GO · BANKABLE</text>
+                  <text x="698" y="73" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">PAKIET PDF + 3D IFC + EXCEL</text>
+
+                  <!-- 3 Big KPI Boxes -->
+                  <g transform="translate(60, 100)">
+                    <rect width="200" height="78" rx="12" fill="#0f172a" stroke="rgba(255,255,255,0.10)" />
+                    <text x="16" y="26" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">PRZYCHÓD NETTO (GDV)</text>
+                    <text x="16" y="58" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800">80,23 mln zł</text>
+                  </g>
+                  <g transform="translate(280, 100)">
+                    <rect width="200" height="78" rx="12" fill="#17140d" stroke="rgba(229,184,105,0.45)" />
+                    <text x="16" y="26" fill="#E5B869" font-family="JetBrains Mono, monospace" font-size="10">ZYSK OPERACYJNY EBIT</text>
+                    <text x="16" y="58" fill="#E5B869" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800">+17,02 mln zł</text>
+                  </g>
+                  <g transform="translate(500, 100)">
+                    <rect width="200" height="78" rx="12" fill="#0b1f1a" stroke="rgba(52,211,153,0.5)" />
+                    <text x="16" y="26" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="10">STOPA ZWROTU IRR</text>
+                    <text x="16" y="58" fill="#34D399" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800">31,2% r/r</text>
+                  </g>
+
+                  <!-- Cash Flow Curve Q1-Q10 -->
+                  <g transform="translate(60, 198)">
+                    <rect width="410" height="152" rx="12" fill="#0b1220" stroke="rgba(255,255,255,0.08)" />
+                    <text x="16" y="24" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">KRZYWA CASH FLOW (Q1 – Q10)</text>
+                    <line x1="20" y1="98" x2="390" y2="98" stroke="rgba(148,163,184,0.28)" stroke-dasharray="4 4" />
+                    <path class="eng-cf-path" d="M 24 98 C 78 134, 155 140, 212 112 C 266 84, 318 46, 386 34" fill="none" stroke="#34D399" stroke-width="3.2" stroke-linecap="round" />
+                    <circle cx="386" cy="34" r="5" fill="#34D399" />
+                    <text x="24" y="140" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="9.5">Q1 Zakup</text>
+                    <text x="172" y="140" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="9.5">Q5 Budowa</text>
+                    <text x="314" y="140" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="9.5">Q10 Zwrot</text>
+                  </g>
+
+                  <!-- Sensitivity 5x5 Mini Heatmap -->
+                  <g transform="translate(490, 198)">
+                    <rect width="210" height="152" rx="12" fill="#0b1220" stroke="rgba(255,255,255,0.08)" />
+                    <text x="16" y="24" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">STRES-TEST CEN 5×5</text>
+                    <g transform="translate(16, 38)">
+                      <rect x="0" y="0" width="32" height="17" rx="3" fill="rgba(248,113,113,0.35)" />
+                      <rect x="36" y="0" width="32" height="17" rx="3" fill="rgba(229,184,105,0.35)" />
+                      <rect x="72" y="0" width="32" height="17" rx="3" fill="rgba(52,211,153,0.35)" />
+                      <rect x="108" y="0" width="32" height="17" rx="3" fill="rgba(52,211,153,0.55)" />
+                      <rect x="144" y="0" width="32" height="17" rx="3" fill="rgba(52,211,153,0.75)" />
+
+                      <rect x="0" y="22" width="32" height="17" rx="3" fill="rgba(229,184,105,0.35)" />
+                      <rect x="36" y="22" width="32" height="17" rx="3" fill="rgba(52,211,153,0.35)" />
+                      <rect x="72" y="22" width="32" height="17" rx="3" fill="rgba(52,211,153,0.55)" stroke="#F8FAFC" stroke-width="1.4" />
+                      <rect x="108" y="22" width="32" height="17" rx="3" fill="rgba(52,211,153,0.72)" />
+                      <rect x="144" y="22" width="32" height="17" rx="3" fill="rgba(52,211,153,0.88)" />
+
+                      <rect x="0" y="44" width="32" height="17" rx="3" fill="rgba(52,211,153,0.30)" />
+                      <rect x="36" y="44" width="32" height="17" rx="3" fill="rgba(52,211,153,0.50)" />
+                      <rect x="72" y="44" width="32" height="17" rx="3" fill="rgba(52,211,153,0.70)" />
+                      <rect x="108" y="44" width="32" height="17" rx="3" fill="rgba(52,211,153,0.85)" />
+                      <rect x="144" y="44" width="32" height="17" rx="3" fill="rgba(52,211,153,0.95)" />
+                    </g>
+                    <text x="16" y="138" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">Odporność: -10% cen = wciąż zysk</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Live Investor KPI Telemetry Strip -->
+            <div class="engine-live-kpis" id="engine-live-kpis">
+              <div class="engine-kpi">
+                <span class="engine-kpi-lbl" id="eng-k1-lbl">POWIERZCHNIA DZIAŁKI</span>
+                <strong class="engine-kpi-val" id="eng-k1-val">5 400 m²</strong>
+              </div>
+              <div class="engine-kpi">
+                <span class="engine-kpi-lbl" id="eng-k2-lbl">SPADEK TERENU (NMT)</span>
+                <strong class="engine-kpi-val" id="eng-k2-val">5,0 m</strong>
+              </div>
+              <div class="engine-kpi accent">
+                <span class="engine-kpi-lbl" id="eng-k3-lbl">STATUS SILNIKA</span>
+                <strong class="engine-kpi-val" id="eng-k3-val">POBRANO Z GIS</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 5 Clickable Investor-Friendly Steps -->
+          <div class="engine-steps-panel">
+            <div class="engine-steps-list" id="engine-steps-list" role="tablist" aria-label="Etapy silnika inwestycyjnego">
+              <button type="button" class="engine-step-item active" data-engine-step="0" role="tab" aria-selected="true">
+                <span class="engine-step-num">01</span>
+                <div class="engine-step-copy">
+                  <strong data-i18n="engine.s1Title">Pobór działki i terenu 3D</strong>
+                  <p data-i18n="engine.s1Desc">Wystarczy numer działki. Silnik sam pobiera granice, spadki terenu (NMT) i dostęp do drogi z Geoportalu.</p>
+                </div>
+                <span class="engine-step-progress"><span></span></span>
+              </button>
+
+              <button type="button" class="engine-step-item" data-engine-step="1" role="tab" aria-selected="false">
+                <span class="engine-step-num">02</span>
+                <div class="engine-step-copy">
+                  <strong data-i18n="engine.s2Title">Skan prawny (MPZP + WT 2026)</strong>
+                  <p data-i18n="engine.s2Desc">Nakładamy limity wysokości, zieleń PBC i linie zabudowy — od razu widać realną chłonność bez ryzyka kolizji.</p>
+                </div>
+                <span class="engine-step-progress"><span></span></span>
+              </button>
+
+              <button type="button" class="engine-step-item" data-engine-step="2" role="tab" aria-selected="false">
+                <span class="engine-step-num">03</span>
+                <div class="engine-step-copy">
+                  <strong data-i18n="engine.s3Title">3–4 warianty brył w 3D BIM</strong>
+                  <p data-i18n="engine.s3Desc">Zamiast jednej koncepcji „na oko”, testujemy równolegle różne układy budynków, lokali i parkingów w 3D.</p>
+                </div>
+                <span class="engine-step-progress"><span></span></span>
+              </button>
+
+              <button type="button" class="engine-step-item" data-engine-step="3" role="tab" aria-selected="false">
+                <span class="engine-step-num">04</span>
+                <div class="engine-step-copy">
+                  <strong data-i18n="engine.s4Title">Value Engineering (Optymalizacja zysku)</strong>
+                  <p data-i18n="engine.s4Desc">Usuwamy drogie elementy (np. zbędny garaż -2) i podnosimy PUM — w przykładzie to +12,48 mln zł do EBIT.</p>
+                </div>
+                <span class="engine-step-progress"><span></span></span>
+              </button>
+
+              <button type="button" class="engine-step-item" data-engine-step="4" role="tab" aria-selected="false">
+                <span class="engine-step-num">05</span>
+                <div class="engine-step-copy">
+                  <strong data-i18n="engine.s5Title">Werdykt „Bankable” (GO / NO-GO)</strong>
+                  <p data-i18n="engine.s5Desc">Otrzymujesz gotowy raport dla zarządu i banku: CAPEX, Cash Flow Q1–Q10, stres-test cen 5×5 i rekomendację zakupu.</p>
+                </div>
+                <span class="engine-step-progress"><span></span></span>
+              </button>
+            </div>
+
+            <div class="engine-cta-bar">
+              <span data-i18n="engine.ctaNote">Sprawdź poniżej gotowe raporty wygenerowane przez ten silnik.</span>
+              <a href="#sample-analyses" class="btn btn-primary btn-sm" data-i18n="engine.ctaBtn">Zobacz przykłady ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SAMPLE INVESTMENT ANALYSES (TEASERS & AUDITS) -->
     <section id="sample-analyses">
       <div class="container">
         <div class="section-header">
           <div class="eyebrow" data-i18n="analyses.eyebrow">PRZYKŁADOWE ANALIZY INWESTYCYJNE</div>
           <h2 data-i18n="analyses.title">Rzeczywiste teasery i audyty „Bankable” (zanonimizowane)</h2>
-          <p data-i18n="analyses.subtitle"></p>
+          <p data-i18n="analyses.subtitle">Kliknij arkusz, aby otworzyć pełny podgląd w wysokiej rozdzielczości, lub przełączaj między stronami 1 i 2 każdej analizy.</p>
         </div>
 
-        <div class="analyses-grid" id="analyses-grid"></div>
+        <div class="analyses-grid" id="analyses-grid">
+          <!-- Static initial render (enhanced by app.js for tabs, lightbox & EN switcher) -->
+          <article class="analysis-card" data-case-idx="0">
+            <div class="analysis-top">
+              <div class="analysis-top-row"><span class="chip chip-gold">ANALIZA 01 · ZABUDOWA MW.4 · 5 505 m² PU</span></div>
+              <h3>Osiedle X — Zabudowa wielorodzinna MW.4 (Wariant G1-OPT)</h3>
+              <p>76 lokali rodzinnych + 468 m² usług w parterze. Value Engineering wyeliminowało kosztowny garaż -2 (oszczędność +6,36 mln zł) i podniosło EBIT o +12,48 mln zł względem wariantu bazowego.</p>
+            </div>
+            <div class="analysis-kpis">
+              <div class="analysis-kpi"><span class="analysis-kpi-val">80,23 mln zł</span><span class="analysis-kpi-lbl">Przychód netto</span></div>
+              <div class="analysis-kpi accent"><span class="analysis-kpi-val">+17,02 mln zł</span><span class="analysis-kpi-lbl">EBIT (marża 21,2%)</span></div>
+              <div class="analysis-kpi emerald"><span class="analysis-kpi-val">31,2% r/r</span><span class="analysis-kpi-lbl">IRR netto (Mod. A)</span></div>
+              <div class="analysis-kpi emerald"><span class="analysis-kpi-val">+12,48 mln zł</span><span class="analysis-kpi-lbl">Efekt VE vs baza</span></div>
+            </div>
+            <div class="analysis-sheet-stage" data-open-lightbox="0">
+              <div class="analysis-sheet-frame">
+                <img src="assets/images/analyses/teaser-mw4-p1.png" alt="Teaser inwestycyjny MW.4 Wariant G1-OPT — strona 1" loading="eager" />
+                <span class="sheet-zoom-hint">Powiększ arkusz ↗</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="analysis-card" data-case-idx="1">
+            <div class="analysis-top">
+              <div class="analysis-top-row"><span class="chip chip-cyan">ANALIZA 02 · ZABUDOWA MN1 · 2 175 m² PUM</span></div>
+              <h3>Osiedle X — Kameralna zabudowa MN1 (Wariant 3B: 3+3+4)</h3>
+              <p>10 budynków 2-lokalowych (20 lokali) z etapowaniem 3+3+4 i 40 m.p. naziemnymi bez garażu podziemnego. Pełna zgodność z MPZP MN1 i WT 2026 oraz struktura kowenantów bankowych Stage-Gate.</p>
+            </div>
+            <div class="analysis-kpis">
+              <div class="analysis-kpi"><span class="analysis-kpi-val">23,73 mln PLN</span><span class="analysis-kpi-lbl">Przychód netto</span></div>
+              <div class="analysis-kpi accent"><span class="analysis-kpi-val">6,24 mln PLN</span><span class="analysis-kpi-lbl">EBIT (marża 26,29%)</span></div>
+              <div class="analysis-kpi emerald"><span class="analysis-kpi-val">35,67%</span><span class="analysis-kpi-lbl">ROI operacyjne</span></div>
+              <div class="analysis-kpi emerald"><span class="analysis-kpi-val">39,38% r/r</span><span class="analysis-kpi-lbl">IRR netto (Mod. B)</span></div>
+            </div>
+            <div class="analysis-sheet-stage" data-open-lightbox="1">
+              <div class="analysis-sheet-frame">
+                <img src="assets/images/analyses/teaser-mn1-p1.png" alt="Teaser inwestycyjny MN1 Wariant 3B — strona 1" loading="eager" />
+                <span class="sheet-zoom-hint">Powiększ arkusz ↗</span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -582,9 +945,10 @@
   </div>
 
   <script src="assets/js/config.js"></script>
-  <script src="assets/js/i18n.js?v=20261214"></script>
+  <script src="assets/js/i18n.js?v=20261214b"></script>
   <script src="assets/js/geointel-demo.js"></script>
-  <script src="assets/js/app.js?v=20261214"></script>
+  <script src="assets/js/engine-anim.js?v=20261214b"></script>
+  <script src="assets/js/app.js?v=20261214b"></script>
   <script src="assets/js/telemetry.js"></script>
 </body>
 </html>

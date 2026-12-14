@@ -2115,3 +2115,416 @@ video.lookbook-media {
     padding: 10px;
   }
 }
+
+
+/* ============================================================
+   PROPRIETARY INVESTMENT ENGINE — INTERACTIVE ANIMATION
+   ============================================================ */
+
+.engine-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.engine-stage-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.engine-stage-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.engine-stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.03em;
+}
+
+.engine-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.engine-ctrl-btn {
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.engine-ctrl-btn:hover {
+  color: var(--text);
+  border-color: rgba(229, 184, 105, 0.55);
+  background: rgba(229, 184, 105, 0.1);
+}
+
+.engine-play-btn {
+  min-width: 92px;
+}
+
+.engine-svg-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #060a13;
+}
+
+.engine-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* SVG Step Layers & Transitions */
+.eng-layer {
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eng-step-1,
+.eng-step-2,
+.eng-step-34,
+.eng-step-5 {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.engine-shell[data-step="0"] .eng-step-1 {
+  opacity: 1;
+}
+
+.engine-shell[data-step="1"] .eng-step-2 {
+  opacity: 1;
+}
+
+.engine-shell[data-step="2"] .eng-step-34,
+.engine-shell[data-step="3"] .eng-step-34 {
+  opacity: 1;
+}
+
+.engine-shell[data-step="4"] .eng-step-5 {
+  opacity: 1;
+}
+
+/* Step 1: Laser Scan Sweep */
+.eng-scan-beam {
+  animation: engScanSweep 2.6s ease-in-out infinite;
+}
+
+.engine-shell.is-paused .eng-scan-beam {
+  animation-play-state: paused;
+}
+
+@keyframes engScanSweep {
+  0% { transform: translateX(0px); opacity: 0.15; }
+  50% { transform: translateX(410px); opacity: 0.9; }
+  100% { transform: translateX(0px); opacity: 0.15; }
+}
+
+/* Step 3 vs Step 4: 3D BIM Massing Rise & Value Engineering */
+.eng-bldg {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  transform: translateY(24px);
+  opacity: 0;
+}
+
+.engine-shell[data-step="2"] .eng-bldg,
+.engine-shell[data-step="3"] .eng-bldg {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.engine-shell[data-step="2"] .eng-bldg-b {
+  transition-delay: 0.14s;
+}
+
+.eng-garage-minus2 {
+  transition: opacity 0.45s ease;
+}
+
+.eng-strike-line {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.eng-ve-chart {
+  opacity: 0;
+  transform: translate(534px, 54px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.eng-callout-3 {
+  transition: opacity 0.35s ease;
+}
+
+.engine-shell[data-step="2"] .eng-garage-minus2 {
+  opacity: 0.95;
+}
+
+.engine-shell[data-step="2"] .eng-garage-minus2 rect,
+.engine-shell[data-step="2"] .eng-garage-minus2 text {
+  opacity: 0;
+}
+
+.engine-shell[data-step="3"] .eng-garage-minus2 {
+  opacity: 0.85;
+}
+
+.engine-shell[data-step="3"] .eng-strike-line {
+  opacity: 1;
+}
+
+.engine-shell[data-step="3"] .eng-ve-chart {
+  opacity: 1;
+  transform: translate(534px, 42px);
+}
+
+.engine-shell[data-step="3"] .eng-ve-bar-opt {
+  animation: engBarGrow 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+@keyframes engBarGrow {
+  from { transform: scaleY(0.18); }
+  to { transform: scaleY(1); }
+}
+
+/* Step 5: Cash Flow Curve Draw */
+.eng-cf-path {
+  stroke-dasharray: 460;
+  stroke-dashoffset: 460;
+}
+
+.engine-shell[data-step="4"] .eng-cf-path {
+  animation: engDrawCf 1.3s ease forwards;
+}
+
+@keyframes engDrawCf {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Live KPI Strip under SVG */
+.engine-live-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.engine-kpi {
+  background: rgba(6, 10, 19, 0.84);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.engine-kpi-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+}
+
+.engine-kpi-val {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.engine-kpi.accent {
+  border-color: rgba(229, 184, 105, 0.42);
+  background: rgba(229, 184, 105, 0.08);
+}
+
+.engine-kpi.accent .engine-kpi-val {
+  color: var(--gold);
+}
+
+.engine-kpi.cyan {
+  border-color: rgba(56, 189, 248, 0.42);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.engine-kpi.cyan .engine-kpi-val {
+  color: var(--cyan);
+}
+
+.engine-kpi.emerald {
+  border-color: rgba(52, 211, 153, 0.42);
+  background: rgba(52, 211, 153, 0.08);
+}
+
+.engine-kpi.emerald .engine-kpi-val {
+  color: var(--emerald);
+}
+
+/* Right Column: 5 Interactive Steps */
+.engine-steps-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.engine-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.engine-step-item {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px 16px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.engine-step-item:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(16, 24, 42, 0.9);
+}
+
+.engine-step-item.active {
+  border-color: rgba(229, 184, 105, 0.65);
+  background: linear-gradient(135deg, rgba(229, 184, 105, 0.11), rgba(13, 19, 32, 0.96));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+.engine-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.engine-step-item.active .engine-step-num {
+  color: #090d16;
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.engine-step-item.done .engine-step-num {
+  color: var(--emerald);
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.12);
+}
+
+.engine-step-copy strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.engine-step-copy p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+.engine-step-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.engine-step-progress span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cyan), var(--gold));
+}
+
+@keyframes engProgressFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.engine-cta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(13, 19, 32, 0.85);
+  border: 1px solid var(--border);
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1080px) {
+  .engine-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .engine-stage-card {
+    padding: 16px;
+  }
+  .engine-live-kpis {
+    grid-template-columns: 1fr;
+  }
+  .engine-cta-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
