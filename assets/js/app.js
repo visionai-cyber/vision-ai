@@ -9,7 +9,9 @@
     verticals: new Set(["gis", "bim"]),
     infra: "developer",
     track: "sprint",
-    notes: ""
+    notes: "",
+    analysisPages: {},
+    lightbox: { open: false, caseIdx: 0, pageIdx: 0 }
   };
 
   function getNested(obj, path) {
@@ -45,6 +47,140 @@
       const el = document.getElementById(id);
       if (el && url) el.href = url;
     });
+  }
+
+  function renderAnalyses(t) {
+    const el = document.getElementById("analyses-grid");
+    if (!el || !t.analyses?.cases) return;
+
+    el.innerHTML = t.analyses.cases
+      .map((c, idx) => {
+        const activePage = state.analysisPages[c.id] || 0;
+        const page = c.pages[activePage] || c.pages[0];
+        return `
+        <article class="analysis-card" data-case-idx="${idx}">
+          <div class="analysis-top">
+            <div class="analysis-top-row">
+              <span class="chip ${c.badgeClass || "chip-gold"}">${c.badge}</span>
+            </div>
+            <h3>${c.title}</h3>
+            <p>${c.desc}</p>
+          </div>
+
+          <div class="analysis-kpis">
+            ${c.kpis
+              .map(
+                (k) => `
+              <div class="analysis-kpi ${k.tone || ""}">
+                <span class="analysis-kpi-val">${k.val}</span>
+                <span class="analysis-kpi-lbl">${k.lbl}</span>
+              </div>`
+              )
+              .join("")}
+          </div>
+
+          <div class="analysis-toolbar">
+            <div class="sheet-tabs" role="tablist" aria-label="${c.title}">
+              ${c.pages
+                .map(
+                  (p, pIdx) => `
+                <button type="button" role="tab" aria-selected="${pIdx === activePage}" class="sheet-tab-btn ${pIdx === activePage ? "active" : ""}" data-case-id="${c.id}" data-case-idx="${idx}" data-page-idx="${pIdx}">
+                  ${p.label}
+                </button>`
+                )
+                .join("")}
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-open-lightbox="${idx}">
+              ${t.analyses.zoomBtn}
+            </button>
+          </div>
+
+          <div class="analysis-sheet-stage" data-open-lightbox="${idx}" title="${t.analyses.zoomHint}">
+            <div class="analysis-sheet-frame">
+              <img src="${page.src}" alt="${page.alt}" loading="lazy" />
+              <span class="sheet-zoom-hint">${t.analyses.zoomHint}</span>
+            </div>
+          </div>
+
+          <div class="analysis-footer">
+            <div class="analysis-tags">
+              ${c.tags.map((tag) => `<span class="chip">${tag}</span>`).join("")}
+            </div>
+            <a href="#discovery" class="btn btn-primary btn-sm">${t.analyses.ctaBtn}</a>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    el.querySelectorAll(".sheet-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cid = btn.dataset.caseId;
+        const pIdx = Number(btn.dataset.pageIdx) || 0;
+        state.analysisPages[cid] = pIdx;
+        renderAnalyses(dicts[currentLang]);
+      });
+    });
+
+    el.querySelectorAll("[data-open-lightbox]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const cIdx = Number(trigger.dataset.openLightbox) || 0;
+        const c = dicts[currentLang].analyses.cases[cIdx];
+        const pIdx = state.analysisPages[c.id] || 0;
+        openLightbox(cIdx, pIdx);
+      });
+    });
+  }
+
+  function updateLightboxView() {
+    const t = dicts[currentLang];
+    const modal = document.getElementById("sheet-lightbox");
+    if (!modal || !t.analyses?.cases) return;
+
+    const c = t.analyses.cases[state.lightbox.caseIdx] || t.analyses.cases[0];
+    const p = c.pages[state.lightbox.pageIdx] || c.pages[0];
+
+    document.getElementById("lightbox-badge").textContent = c.badge;
+    document.getElementById("lightbox-title").textContent = c.title;
+
+    const img = document.getElementById("lightbox-img");
+    img.src = p.src;
+    img.alt = p.alt;
+
+    const tabsEl = document.getElementById("lightbox-page-tabs");
+    tabsEl.innerHTML = c.pages
+      .map(
+        (pg, idx) => `
+        <button type="button" class="sheet-tab-btn ${idx === state.lightbox.pageIdx ? "active" : ""}" data-lb-page="${idx}">
+          ${pg.label}
+        </button>`
+      )
+      .join("");
+
+    tabsEl.querySelectorAll("[data-lb-page]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.lightbox.pageIdx = Number(btn.dataset.lbPage) || 0;
+        state.analysisPages[c.id] = state.lightbox.pageIdx;
+        updateLightboxView();
+        renderAnalyses(dicts[currentLang]);
+      });
+    });
+  }
+
+  function openLightbox(caseIdx, pageIdx) {
+    const modal = document.getElementById("sheet-lightbox");
+    if (!modal) return;
+    state.lightbox = { open: true, caseIdx, pageIdx };
+    updateLightboxView();
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    const modal = document.getElementById("sheet-lightbox");
+    if (!modal) return;
+    state.lightbox.open = false;
+    modal.hidden = true;
+    document.body.style.overflow = "";
   }
 
   function renderPillars(t) {
@@ -234,10 +370,12 @@
           : "Poland / EU · B2B Partnerships";
     }
 
+    renderAnalyses(t);
     renderPillars(t);
     renderImpact(t);
     renderPartners(t);
     renderDiscovery(t);
+    if (state.lightbox.open) updateLightboxView();
 
     if (typeof window.onStudioLangChange === "function") {
       window.onStudioLangChange(lang);
@@ -256,6 +394,29 @@
         updateBriefPreview(dicts[currentLang]);
       });
     }
+
+    const lbBackdrop = document.getElementById("sheet-lightbox");
+    const lbClose = document.getElementById("lightbox-close");
+    if (lbClose) lbClose.addEventListener("click", closeLightbox);
+    if (lbBackdrop) {
+      lbBackdrop.addEventListener("click", (e) => {
+        if (e.target === lbBackdrop) closeLightbox();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (!state.lightbox.open) return;
+      if (e.key === "Escape") {
+        closeLightbox();
+      } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const c = dicts[currentLang]?.analyses?.cases?.[state.lightbox.caseIdx];
+        if (!c || c.pages.length < 2) return;
+        const delta = e.key === "ArrowRight" ? 1 : -1;
+        state.lightbox.pageIdx = (state.lightbox.pageIdx + delta + c.pages.length) % c.pages.length;
+        state.analysisPages[c.id] = state.lightbox.pageIdx;
+        updateLightboxView();
+        renderAnalyses(dicts[currentLang]);
+      }
+    });
 
     const copyBtn = document.getElementById("copy-brief-btn");
     if (copyBtn) {

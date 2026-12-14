@@ -5,9 +5,10 @@ window.I18N = {
   pl: {
     metaTitle: "Vision::AI — Analizy Nieruchomości, 3D BIM & Współpraca B2B",
     nav: {
+      analyses: "Przykładowe analizy",
       pillars: "Możliwości",
       workflow: "Jak działamy",
-      realEstate: "Analizy",
+      realEstate: "Koncepcje & GIS",
       partners: "Współpraca B2B",
       dataIntel: "Demo GIS",
       cta: "Współpraca"
@@ -18,7 +19,7 @@ window.I18N = {
       title2: "GIS, 3D BIM i analityka nieruchomości.",
       subtitle:
         "Zewnętrzne zaplecze analityczno-modelarskie i partner White-Label dla deweloperów, architektów, biur nieruchomości oraz funduszy.",
-      ctaPrimary: "Zobacz analizy",
+      ctaPrimary: "Zobacz przykładowe analizy",
       ctaSecondary: "Współpraca B2B",
       stat1Val: "48–72 h",
       stat1Lbl: "Od numeru działki do koncepcji i bilansu PUM",
@@ -26,6 +27,69 @@ window.I18N = {
       stat2Lbl: "Równoległe koncepcje PZT i Value Engineering",
       stat3Val: "B2B / NDA",
       stat3Lbl: "Stała współpraca i wydania White-Label"
+    },
+    analyses: {
+      eyebrow: "PRZYKŁADOWE ANALIZY INWESTYCYJNE",
+      title: "Rzeczywiste teasery i audyty „Bankable” (zanonimizowane)",
+      subtitle:
+        "Kliknij arkusz, aby otworzyć pełny podgląd w wysokiej rozdzielczości, lub przełączaj między stronami 1 i 2 każdej analizy.",
+      zoomHint: "Powiększ arkusz ↗",
+      zoomBtn: "Pełny ekran",
+      ctaBtn: "Zamów podobną analizę",
+      cases: [
+        {
+          id: "mw4",
+          badge: "ANALIZA 01 · ZABUDOWA MW.4 · 5 505 m² PU",
+          badgeClass: "chip-gold",
+          title: "Osiedle X — Zabudowa wielorodzinna MW.4 (Wariant G1-OPT)",
+          desc: "76 lokali rodzinnych + 468 m² usług w parterze. Value Engineering wyeliminowało kosztowny garaż -2 (oszczędność +6,36 mln zł) i podniosło EBIT o +12,48 mln zł względem wariantu bazowego.",
+          kpis: [
+            { val: "80,23 mln zł", lbl: "Przychód netto", tone: "" },
+            { val: "+17,02 mln zł", lbl: "EBIT (marża 21,2%)", tone: "accent" },
+            { val: "31,2% r/r", lbl: "IRR netto (Mod. A)", tone: "emerald" },
+            { val: "+12,48 mln zł", lbl: "Efekt VE vs baza", tone: "emerald" }
+          ],
+          tags: ["MPZP MW.4 (100% zgodne)", "Garaż -1 w spadku 5 m", "Macierz wrażliwości 5×5"],
+          pages: [
+            {
+              label: "Str. 1 · Metryka & Przychody",
+              src: "assets/images/analyses/teaser-mw4-p1.png",
+              alt: "Teaser inwestycyjny MW.4 Wariant G1-OPT — strona 1: metryka MPZP, trzy dźwignie VE i struktura przychodów"
+            },
+            {
+              label: "Str. 2 · CAPEX, CF & Wrażliwość",
+              src: "assets/images/analyses/teaser-mw4-p2.png",
+              alt: "Teaser inwestycyjny MW.4 Wariant G1-OPT — strona 2: budżet CAPEX, Cash Flow Q1-Q10, macierz wrażliwości 5x5 i checklista DD"
+            }
+          ]
+        },
+        {
+          id: "mn1",
+          badge: "ANALIZA 02 · ZABUDOWA MN1 · 2 175 m² PUM",
+          badgeClass: "chip-cyan",
+          title: "Osiedle X — Kameralna zabudowa MN1 (Wariant 3B: 3+3+4)",
+          desc: "10 budynków 2-lokalowych (20 lokali) z etapowaniem 3+3+4 i 40 m.p. naziemnymi bez garażu podziemnego. Pełna zgodność z MPZP MN1 i WT 2026 oraz struktura kowenantów bankowych Stage-Gate.",
+          kpis: [
+            { val: "23,73 mln PLN", lbl: "Przychód netto", tone: "" },
+            { val: "6,24 mln PLN", lbl: "EBIT (marża 26,29%)", tone: "accent" },
+            { val: "35,67%", lbl: "ROI operacyjne", tone: "emerald" },
+            { val: "39,38% r/r", lbl: "IRR netto (Mod. B)", tone: "emerald" }
+          ],
+          tags: ["MPZP MN1 + WT 2026", "0 garaży podziemnych", "Model A vs B + Stage-Gate"],
+          pages: [
+            {
+              label: "Str. 1 · Metryka & Przychody",
+              src: "assets/images/analyses/teaser-mn1-p1.png",
+              alt: "Teaser inwestycyjny MN1 Wariant 3B — strona 1: metryka urbanistyczna, filary przewagi i struktura przychodów"
+            },
+            {
+              label: "Str. 2 · CAPEX, Model A/B & CF",
+              src: "assets/images/analyses/teaser-mn1-p2.png",
+              alt: "Teaser inwestycyjny MN1 Wariant 3B — strona 2: budżet CAPEX, porównanie Model A vs B, harmonogram Q1-Q10 i warunki Stage-Gate"
+            }
+          ]
+        }
+      ]
     },
     pillars: {
       eyebrow: "MOŻLIWOŚCI",
@@ -303,9 +367,10 @@ window.I18N = {
   en: {
     metaTitle: "Vision::AI — Real Estate Analytics, 3D BIM & B2B Partnerships",
     nav: {
+      analyses: "Sample Analyses",
       pillars: "Capabilities",
       workflow: "How We Work",
-      realEstate: "Analyses",
+      realEstate: "Concepts & GIS",
       partners: "B2B Partners",
       dataIntel: "GIS Demo",
       cta: "Partner Up"
@@ -316,7 +381,7 @@ window.I18N = {
       title2: "GIS, 3D BIM & real estate analytics.",
       subtitle:
         "Dedicated analytical back-office and White-Label partner for developers, architectural studios, agencies, and investment funds.",
-      ctaPrimary: "View Analyses",
+      ctaPrimary: "View Sample Analyses",
       ctaSecondary: "B2B Cooperation",
       stat1Val: "48–72 h",
       stat1Lbl: "From parcel ID to concepts & GLA balance",
@@ -324,6 +389,69 @@ window.I18N = {
       stat2Lbl: "Parallel site plans & Value Engineering",
       stat3Val: "B2B / NDA",
       stat3Lbl: "Ongoing partnerships & White-Label delivery"
+    },
+    analyses: {
+      eyebrow: "SAMPLE INVESTMENT ANALYSES",
+      title: "Real bankable teasers & land audits (anonymized)",
+      subtitle:
+        "Click any sheet to inspect full-resolution tables and assumptions, or toggle between Page 1 and Page 2.",
+      zoomHint: "Inspect full sheet ↗",
+      zoomBtn: "Fullscreen",
+      ctaBtn: "Request similar audit",
+      cases: [
+        {
+          id: "mw4",
+          badge: "CASE 01 · MULTIFAMILY MW.4 · 5,505 m² GLA",
+          badgeClass: "chip-gold",
+          title: "Estate X — Multifamily MW.4 Development (Option G1-OPT)",
+          desc: "76 family units + 468 m² ground-floor retail. Value Engineering eliminated the costly -2 basement level (+6.36M PLN savings) and lifted EBIT by +12.48M PLN vs. baseline.",
+          kpis: [
+            { val: "80.23M PLN", lbl: "Net Revenue", tone: "" },
+            { val: "+17.02M PLN", lbl: "EBIT (21.2% margin)", tone: "accent" },
+            { val: "31.2% p.a.", lbl: "Net IRR (Model A)", tone: "emerald" },
+            { val: "+12.48M PLN", lbl: "VE uplift vs base", tone: "emerald" }
+          ],
+          tags: ["Zoning MW.4 (100% compliant)", "1-level slope garage (-1)", "5×5 Sensitivity Matrix"],
+          pages: [
+            {
+              label: "Page 1 · Zoning & Revenue",
+              src: "assets/images/analyses/teaser-mw4-p1.png",
+              alt: "Investment teaser MW.4 Option G1-OPT — page 1: zoning metrics, Value Engineering levers, and revenue mix"
+            },
+            {
+              label: "Page 2 · CAPEX, CF & Sensitivity",
+              src: "assets/images/analyses/teaser-mw4-p2.png",
+              alt: "Investment teaser MW.4 Option G1-OPT — page 2: CAPEX budget, quarterly cash flow, 5x5 sensitivity matrix, and DD checklist"
+            }
+          ]
+        },
+        {
+          id: "mn1",
+          badge: "CASE 02 · LOW-RISE MN1 · 2,175 m² GLA",
+          badgeClass: "chip-cyan",
+          title: "Estate X — Boutique Residential MN1 (Option 3B: 3+3+4)",
+          desc: "10 twin-unit buildings (20 units) phased 3+3+4 with 40 surface parking spaces and zero underground garage. Full zoning & building code compliance with bankable Stage-Gate covenants.",
+          kpis: [
+            { val: "23.73M PLN", lbl: "Net Revenue", tone: "" },
+            { val: "6.24M PLN", lbl: "EBIT (26.29% margin)", tone: "accent" },
+            { val: "35.67%", lbl: "Operating ROI", tone: "emerald" },
+            { val: "39.38% p.a.", lbl: "Net IRR (Model B)", tone: "emerald" }
+          ],
+          tags: ["Zoning MN1 + Code 2026", "Zero underground parking", "Model A vs B + Stage-Gate"],
+          pages: [
+            {
+              label: "Page 1 · Zoning & Revenue",
+              src: "assets/images/analyses/teaser-mn1-p1.png",
+              alt: "Investment teaser MN1 Option 3B — page 1: zoning balance, competitive pillars, and revenue structure"
+            },
+            {
+              label: "Page 2 · CAPEX, Model A/B & CF",
+              src: "assets/images/analyses/teaser-mn1-p2.png",
+              alt: "Investment teaser MN1 Option 3B — page 2: CAPEX budget, Model A vs B comparison, Q1-Q10 cash flow, and Stage-Gate terms"
+            }
+          ]
+        }
+      ]
     },
     pillars: {
       eyebrow: "CAPABILITIES",

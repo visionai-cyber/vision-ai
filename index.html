@@ -26,9 +26,10 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#sample-analyses" data-i18n="nav.analyses">Przykładowe analizy</a>
         <a href="#pillars" data-i18n="nav.pillars">Możliwości</a>
         <a href="#workflow" data-i18n="nav.workflow">Jak działamy</a>
-        <a href="#real-estate" data-i18n="nav.realEstate">Analizy</a>
+        <a href="#real-estate" data-i18n="nav.realEstate">Koncepcje &amp; GIS</a>
         <a href="#partners" data-i18n="nav.partners">Współpraca B2B</a>
         <a href="#data-intel" data-i18n="nav.dataIntel">Demo GIS</a>
       </nav>
@@ -61,7 +62,7 @@
           <p class="hero-subtitle" data-i18n="hero.subtitle"></p>
 
           <div class="hero-actions">
-            <a href="#real-estate" class="btn btn-primary" data-i18n="hero.ctaPrimary">Zobacz analizy</a>
+            <a href="#sample-analyses" class="btn btn-primary" data-i18n="hero.ctaPrimary">Zobacz przykładowe analizy</a>
             <a href="#partners" class="btn btn-secondary" data-i18n="hero.ctaSecondary">Współpraca B2B</a>
           </div>
 
@@ -83,7 +84,12 @@
 
         <div class="hero-visual">
           <div class="hero-card">
-            <img src="assets/images/arch-hero.jpg" alt="Nowoczesna architektura inwestycyjna — Vision::AI" />
+            <div class="media-motion-wrap hero-media-wrap">
+              <video class="hero-video" autoplay loop muted playsinline preload="auto" poster="assets/images/arch-hero.jpg" aria-label="Animacja koncepcji architektonicznej — Vision::AI">
+                <source src="assets/video/arch-hero-motion.mp4" type="video/mp4" />
+              </video>
+              <span class="media-live-badge"><span class="live-dot" aria-hidden="true"></span>MOTION · 3D CONCEPT</span>
+            </div>
             <div class="hero-floating-bar">
               <span class="chip chip-gold">GIS · MPZP · WT 2026</span>
               <span class="chip chip-cyan">3D BIM · PZT</span>
@@ -92,6 +98,19 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- SAMPLE INVESTMENT ANALYSES (TEASERS & AUDITS) -->
+    <section id="sample-analyses">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow" data-i18n="analyses.eyebrow">PRZYKŁADOWE ANALIZY INWESTYCYJNE</div>
+          <h2 data-i18n="analyses.title">Rzeczywiste teasery i audyty „Bankable” (zanonimizowane)</h2>
+          <p data-i18n="analyses.subtitle"></p>
+        </div>
+
+        <div class="analyses-grid" id="analyses-grid"></div>
       </div>
     </section>
 
@@ -212,10 +231,15 @@
           <p data-i18n="realEstate.subtitle"></p>
         </div>
 
-        <!-- Row 1: 2 Clean Architectural Case Cards -->
+        <!-- Row 1: 2 Animated Architectural Case Cards -->
         <div class="showcase-grid">
           <article class="demo-card">
-            <img class="lookbook-media" src="assets/images/arch-mw-concrete.jpg" alt="Zabudowa wielorodzinna i tarasowa — analiza chłonności i 3D BIM" />
+            <div class="media-motion-wrap">
+              <video class="lookbook-media" autoplay loop muted playsinline preload="metadata" poster="assets/images/arch-mw-concrete.jpg" aria-label="Animacja zabudowy wielorodzinnej i tarasowej — analiza chłonności i 3D BIM">
+                <source src="assets/video/arch-mw-motion.mp4" type="video/mp4" />
+              </video>
+              <span class="media-live-badge"><span class="live-dot" aria-hidden="true"></span>3D MOTION · MW</span>
+            </div>
             <div class="demo-body">
               <span class="chip chip-gold" style="align-self:flex-start" data-i18n="realEstate.card1Badge">ZABUDOWA MW · SKARPA &amp; TARASY</span>
               <h3 data-i18n="realEstate.card1Title"></h3>
@@ -229,7 +253,12 @@
           </article>
 
           <article class="demo-card">
-            <img class="lookbook-media" src="assets/images/arch-commercial-modern.jpg" alt="Obiekt komercyjny i konwersja — analiza PUM i Value Engineering" />
+            <div class="media-motion-wrap">
+              <video class="lookbook-media" autoplay loop muted playsinline preload="metadata" poster="assets/images/arch-commercial-modern.jpg" aria-label="Animacja obiektu komercyjnego i konwersji — analiza PUM i Value Engineering">
+                <source src="assets/video/arch-hero-motion.mp4" type="video/mp4" />
+              </video>
+              <span class="media-live-badge"><span class="live-dot" aria-hidden="true"></span>3D MOTION · PREMIUM</span>
+            </div>
             <div class="demo-body">
               <span class="chip chip-cyan" style="align-self:flex-start" data-i18n="realEstate.card2Badge">KOMERCJA &amp; KONWERSJE · PUM / GLA</span>
               <h3 data-i18n="realEstate.card2Title"></h3>
@@ -532,6 +561,25 @@
       <div data-i18n="footer.rights"></div>
     </div>
   </footer>
+
+  <!-- Fullscreen Sheet Lightbox Modal -->
+  <div class="lightbox-backdrop" id="sheet-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div>
+          <div class="eyebrow" id="lightbox-badge" style="margin-bottom:4px"></div>
+          <h3 id="lightbox-title" style="margin:0;font-size:1.05rem"></h3>
+        </div>
+        <div class="lightbox-controls">
+          <div class="lightbox-page-tabs" id="lightbox-page-tabs"></div>
+          <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Zamknij podgląd">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/i18n.js"></script>
