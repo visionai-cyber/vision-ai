@@ -383,6 +383,9 @@
     if (typeof window.updateEngineLang === "function") {
       window.updateEngineLang(lang);
     }
+    if (typeof window.updateManagerAnimLang === "function") {
+      window.updateManagerAnimLang(lang);
+    }
   }
 
   function initEvents() {
