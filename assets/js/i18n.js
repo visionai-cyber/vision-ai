@@ -3,7 +3,7 @@
  */
 window.I18N = {
   pl: {
-    metaTitle: "Vision::AI — Analizy Nieruchomości, 3D BIM & Współpraca B2B",
+    metaTitle: "Vision::AI — Analiza Chłonności Działki, Audyt Gruntu (GIS/MPZP), 3D BIM & MANAGER: AI",
     nav: {
       engine: "Silnik inwestycyjny",
       manager: "MANAGER: AI",
@@ -406,6 +406,28 @@ window.I18N = {
         { id: "deploy", label: "Wdrożenie systemu (On-Prem / EU)" }
       ]
     },
+    faq: {
+      eyebrow: "FAQ · ANALIZA DZIAŁEK, 3D BIM & MANAGER: AI",
+      title: "Najczęstsze pytania inwestorów i partnerów B2B",
+      items: [
+        {
+          q: "Ile trwa analiza chłonności działki i przygotowanie 3–4 wariantów 3D BIM?",
+          a: "Kompletny pakiet — od numeru działki TERYT przez pobór GIS/NMT, skan MPZP i WT 2026, 3–4 warianty PZT w 3D BIM aż po model finansowy Bankable (IRR, EBIT, Cash Flow Q1–Q10) i 2-stronicowy Teaser A4 — realizujemy standardowo w 48–72 godziny."
+        },
+        {
+          q: "Jak działa aplikacja MANAGER: AI v3.0 i czy eliminuje halucynacje AI?",
+          a: "MANAGER: AI spina 5 etapów analizy w jedno Drzewo Projektu (SSOT) na bazie twardych źródeł (Geoportal GUGiK, GUS BDL, dane.gov.pl, Geoportal RCN, parser PDF MPZP). Każda liczba ma status zaufania (VERIFIED / CALCULATED / CONFLICT), a pakiet końcowy przechodzi 6-bramkowy Blind Artifact Auditor."
+        },
+        {
+          q: "Czy pracujecie w trybie ścisłego NDA i wydań White-Label B2B?",
+          a: "Tak. Aplikacja ma wbudowany przełącznik NDA OFFLINE z twardą blokadą sieci oraz moduł White-Label z anonimizacją („Osiedle X”) i brandingiem partnera dla deweloperów, pracowni architektonicznych, biur nieruchomości i funduszy."
+        },
+        {
+          q: "Czym różni się audyt Vision::AI od tradycyjnej koncepcji chłonności?",
+          a: "Zamiast jednej koncepcji rysowanej tygodniami „na oko”, testujemy równolegle 3–4 warianty 3D BIM połączone z pętlą Value Engineering. Wykrywamy pułapki kosztowe (np. garaż -2 zastąpiony garażem -1 w skarpie) i liczymy realny wpływ każdej decyzji na CAPEX, EBIT i IRR."
+        }
+      ]
+    },
     footer: {
       tagline: "Analizy Nieruchomości (GIS/MPZP/NMT) · 3D BIM · Value Engineering · White-Label B2B",
       rights: "© 2026 Vision::AI. Wszelkie prawa zastrzeżone."
@@ -413,7 +435,7 @@ window.I18N = {
   },
 
   en: {
-    metaTitle: "Vision::AI — Real Estate Analytics, 3D BIM & B2B Partnerships",
+    metaTitle: "Vision::AI — Land Feasibility Analysis, GIS/Zoning Audit, 3D BIM & MANAGER: AI",
     nav: {
       engine: "Investment Engine",
       manager: "MANAGER: AI",
@@ -814,6 +836,28 @@ window.I18N = {
         { id: "sprint", label: "Single Analysis (48–72 h)" },
         { id: "partner", label: "Ongoing B2B / White-Label" },
         { id: "deploy", label: "Private System Deployment" }
+      ]
+    },
+    faq: {
+      eyebrow: "FAQ · LAND FEASIBILITY, 3D BIM & MANAGER: AI",
+      title: "Frequently asked questions from investors & B2B partners",
+      items: [
+        {
+          q: "How fast is a full land feasibility & 3D BIM concept package delivered?",
+          a: "Standard turnaround is 48–72 hours — from a single parcel ID through GIS/3D DEM ingest, zoning & building-code checks, 3–4 parallel 3D BIM site plans, and a bankable financial model (IRR, EBIT, Q1–Q10 Cash Flow) to a 2-page A4 Teaser."
+        },
+        {
+          q: "How does MANAGER: AI v3.0 prevent AI hallucinations?",
+          a: "MANAGER: AI orchestrates all 5 stages inside one Single Source of Truth (SSOT) project tree backed by official registries (Geoportal GIS, GUS BDL, dane.gov.pl, RCN prices, deterministic zoning PDF parser). Every metric carries a trust tag (VERIFIED / CALCULATED / CONFLICT) and passes a 6-gate Blind Artifact Auditor."
+        },
+        {
+          q: "Do you support strict NDA offline workflows and White-Label B2B delivery?",
+          a: "Yes. Every project includes a hard NDA OFFLINE switch that blocks outbound network calls, plus one-click White-Label formatting and “Estate X” anonymization for developers, architects, brokers, and investment funds."
+        },
+        {
+          q: "How does Vision::AI differ from a traditional feasibility sketch?",
+          a: "Instead of a single manual sketch delivered after weeks, we run 3–4 parallel 3D BIM massing options linked directly to a Value Engineering loop — eliminating CAPEX traps (like unnecessary -2 basements) and quantifying the exact EBIT and IRR impact."
+        }
       ]
     },
     footer: {

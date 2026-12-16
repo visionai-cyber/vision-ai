@@ -1,0 +1,23 @@
+# Vision::AI — PropTech, Real Estate Analytics & 3D BIM Factory
+
+> Vision::AI is a specialized Polish/EU PropTech & BIM engineering lab offering automated land due diligence (GIS, MPZP, WT 2026, 3D NMT/DEM), parallel 3D BIM / PZT massing concepts, Value Engineering, and bankable financial modeling (IRR, EBIT, Cash Flow Q1–Q10, 5x5 sensitivity) for real estate developers, architects, brokers, and investment funds — powered by our proprietary MANAGER: AI v3.0 orchestration platform.
+
+## Core Capabilities
+- **Analiza chłonności działki i audyt gruntu (Land Feasibility & GIS Due Diligence)**: Official Geoportal GUGiK (ULDK/KIEG/NMT/DEM), flood risk (ISOK), zoning plans (MPZP/WZ), Polish Building Code WT 2026 compliance, and hard market databases (GUS BDL, dane.gov.pl, Geoportal RCN).
+- **3–4 równoległe warianty 3D BIM & PZT**: Parallel site plans, unit mix optimization (PUM/PUU/GLA), parking balance (including slope-embedded -1 garages), 3D sunlight/insolation checks, and Archicad / IFC / DXF deliverables.
+- **Value Engineering & Bankable Financial Models**: CAPEX optimization (e.g., eliminating costly -2 underground basements), Model A vs B (VAT/PCC/DFG/CIT), Q1–Q10 Cash Flow, 5x5 price/cost sensitivity matrix, Residual Land Value (RLV), and Stage-Gate bank covenants.
+- **MANAGER: AI v3.0 Application**: 5-stage Single Source of Truth (SSOT) orchestration hub with zero-hallucination trust tags (`VERIFIED`, `CALCULATED`, `CONFLICT`), unified Pause & Resume question queue with multi-PDF zoning parser, Cross-Skill Audit, automated Value Engineering Feedback Loop, 6-gate Blind Artifact Auditor, and hard `NDA OFFLINE` mode.
+- **B2B & White-Label Delivery**: 48–72 h turnaround, full NDA, "Estate X" anonymization, and 2-page A4 Bankable Investment Teasers under partner branding.
+
+## Key Links
+- Homepage: https://visionai-cyber.github.io/vision-ai/
+- MANAGER: AI Showcase: https://visionai-cyber.github.io/vision-ai/#manager-ai
+- Sample Investment Analyses: https://visionai-cyber.github.io/vision-ai/#sample-analyses
+- Sample MPZP Report: https://visionai-cyber.github.io/vision-ai/demos/sample-mpzp-report.html
+- Full Machine-Readable Spec: https://visionai-cyber.github.io/vision-ai/llms-full.txt
+- A2A Agent Card (Agent-to-Agent Protocol): https://visionai-cyber.github.io/vision-ai/.well-known/agent.json
+
+## Contact & B2B Partnerships
+- Email: vision.ai.architecture@gmail.com
+- GitHub: https://github.com/visionai-cyber
+- Region: Poland / European Union (CET)

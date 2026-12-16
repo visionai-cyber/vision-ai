@@ -2875,3 +2875,69 @@ video.lookbook-media {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================
+   SEO FAQ ACCORDION SECTION
+   ============================================================ */
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.faq-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+
+.faq-item[open] {
+  border-color: rgba(229, 184, 105, 0.45);
+  background: rgba(17, 23, 37, 0.92);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  color: var(--gold);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+  color: var(--cyan);
+}
+
+.faq-item p {
+  margin: 12px 0 0;
+  font-size: 0.87rem;
+  line-height: 1.62;
+  color: var(--text-muted);
+}
+
+@media (max-width: 860px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+}

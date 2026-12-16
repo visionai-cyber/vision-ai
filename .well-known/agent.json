@@ -1,0 +1,70 @@
+{
+  "name": "Vision::AI PropTech & BIM Factory Agent",
+  "description": "Autonomous real estate decision-engineering & B2B partnership agent for Vision::AI (Poland/EU). Powered by MANAGER: AI v3.0 (5-stage SSOT pipeline: GIS/NMT/MPZP, GUS/RCN market databases, 3D BIM/PZT variants, Value Engineering & Bankable financial modeling, Blind QA & White-Label A4 Teasers).",
+  "url": "https://visionai-cyber.github.io/vision-ai/",
+  "provider": {
+    "organization": "Vision::AI PropTech & BIM Lab",
+    "url": "https://visionai-cyber.github.io/vision-ai/",
+    "contactEmail": "vision.ai.architecture@gmail.com"
+  },
+  "version": "3.0.0",
+  "protocolVersion": "0.2.1",
+  "documentationUrl": "https://visionai-cyber.github.io/vision-ai/llms.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json", "text/html"],
+  "skills": [
+    {
+      "id": "land_feasibility_gis_mpzp",
+      "name": "Land Feasibility, GIS & Legal Due Diligence (Poland/EU)",
+      "description": "Automated parcel boundary ingest (GUGiK ULDK/KIEG), 3D DEM/NMT terrain slope analysis, MPZP/WZ zoning extraction, WT 2026 compliance, and collision checks (ISOK flood, road access, utilities).",
+      "tags": ["proptech", "gis", "mpzp", "due-diligence", "real-estate", "poland", "land-analysis"],
+      "examples": [
+        "Analyze buildable PUM capacity for parcel TERYT 126102_9.0028.126/11 under MPZP MW.4.",
+        "Run legal & terrain due diligence before land acquisition."
+      ]
+    },
+    {
+      "id": "bim_3d_pzt_variants",
+      "name": "3–4 Parallel 3D BIM & Site Plan (PZT) Concepts",
+      "description": "Generates 3 to 4 parallel architectural massing and site-plan variants in 3D BIM (Archicad / IFC / DXF / HTML5 3D Viewer) with 3D sunlight checks, unit mix, and slope-embedded -1 parking.",
+      "tags": ["bim", "3d-modeling", "archicad", "pzt", "architecture", "massing"],
+      "examples": [
+        "Compare 3 multifamily massing variants with slope-embedded garage -1."
+      ]
+    },
+    {
+      "id": "value_engineering_bankable",
+      "name": "Value Engineering & Bankable Financial Model (IRR / EBIT / CF)",
+      "description": "Eliminates CAPEX traps (e.g., unnecessary -2 underground basements), compares Model A vs B, builds Q1–Q10 Cash Flow, 5x5 price/cost sensitivity matrix, Residual Land Value, and Stage-Gate covenants.",
+      "tags": ["value-engineering", "financial-modeling", "irr", "ebit", "bankable", "real-estate-finance"],
+      "examples": [
+        "Optimize CAPEX and EBIT for a 5,500 m2 GLA residential development."
+      ]
+    },
+    {
+      "id": "b2b_whitelabel_partnership",
+      "name": "B2B & White-Label Analytical Back-Office (NDA / 48–72h)",
+      "description": "Provides turnkey White-Label investment teasers (2-page A4), due diligence packages, and MANAGER: AI v3.0 workflows for developers, architectural studios, brokerage agencies, and investment funds.",
+      "tags": ["b2b", "white-label", "nda", "partnership", "proptech-api", "a2a"],
+      "examples": [
+        "Explore a White-Label B2B partnership for land feasibility teasers."
+      ]
+    }
+  ],
+  "keywords": [
+    "analiza chłonności działki",
+    "audyt gruntu przed zakupem",
+    "due diligence nieruchomości",
+    "MPZP WT 2026",
+    "koncepcja 3D BIM PZT",
+    "Value Engineering nieruchomości",
+    "model finansowy deweloperski IRR EBIT",
+    "MANAGER AI PropTech",
+    "White-Label B2B nieruchomości"
+  ]
+}

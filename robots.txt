@@ -1,0 +1,26 @@
+User-agent: *
+Allow: /
+
+# Explicitly welcome AI Search & Agent Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://visionai-cyber.github.io/vision-ai/sitemap.xml
+# AI Agent Discovery
+# https://visionai-cyber.github.io/vision-ai/llms.txt
+# https://visionai-cyber.github.io/vision-ai/.well-known/agent.json

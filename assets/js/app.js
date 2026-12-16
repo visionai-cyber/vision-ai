@@ -260,6 +260,20 @@
       .join("");
   }
 
+  function renderFaq(t) {
+    const el = document.getElementById("faq-grid");
+    if (!el || !t.faq?.items) return;
+    el.innerHTML = t.faq.items
+      .map(
+        (item, idx) => `
+      <details class="faq-item"${idx === 0 ? " open" : ""}>
+        <summary>${item.q}</summary>
+        <p>${item.a}</p>
+      </details>`
+      )
+      .join("");
+  }
+
   function renderDiscovery(t) {
     const d = t.discovery;
     if (!d) return;
@@ -374,6 +388,7 @@
     renderPillars(t);
     renderImpact(t);
     renderPartners(t);
+    renderFaq(t);
     renderDiscovery(t);
     if (state.lightbox.open) updateLightboxView();
 
